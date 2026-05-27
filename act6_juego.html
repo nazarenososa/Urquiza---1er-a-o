@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GeoQuest: La Tierra — Geografía 1.º año · Colegio N.º 9 "Urquiza"</title>
+<style>
+/* ===== VARIABLES & RESET ===== */
+:root{
+  --navy:#16334f;--navy-deep:#0e2438;--teal:#2c6e7f;
+  --gold:#c9962e;--gold-lt:#e3c067;
+  --parchment:#f6ecd6;--paper:#fbf4e3;--ink:#3a2c1a;
+  --crimson:#a6392c;--green:#3e7d4f;--sky:#5a8bb0;
+  --earth:#7a5c20;--ocean:#1f5f7a;
+  --ok:#2e7d52;--bad:#a6392c;
+  --sh:rgba(20,40,60,.3);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:100%;height:100%;overflow:hidden;font-family:Georgia,serif;background:var(--navy-deep);}
+button{cursor:pointer;font-family:inherit;border:none;outline:none;}
+
+/* ===== SCREENS ===== */
+.screen{display:none;width:100%;height:100%;position:absolute;top:0;left:0;}
+.screen.active{display:flex;}
+
+/* ===== HUD ===== */
+#hud{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  background:rgba(14,36,56,.97);border-bottom:2px solid var(--gold);
+  padding:7px 20px;display:none;align-items:center;gap:14px;
+  font-family:Arial,sans-serif;font-size:13px;
+}
+#hud.show{display:flex;}
+#hud .hbrand{color:var(--gold-lt);font-weight:700;margin-right:auto;letter-spacing:.5px;font-size:14px;}
+#hud .hscore{color:#fff;background:rgba(201,150,46,.18);border:1px solid var(--gold);
+  padding:4px 12px;border-radius:20px;}
+#hud .hstars{color:var(--gold-lt);font-size:15px;letter-spacing:2px;}
+#hud .hbtn{background:var(--teal);color:#fff;padding:5px 14px;border-radius:6px;
+  font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,.15);transition:.2s;}
+#hud .hbtn:hover{background:#3a8fa3;}
+
+/* ===== TITLE SCREEN ===== */
+#screen-title{
+  flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at center,#1a3a5c 0%,var(--navy-deep) 75%);
+  overflow:hidden;
+}
+#star-canvas{position:absolute;inset:0;pointer-events:none;}
+.t-earth-bg{
+  position:absolute;width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle,rgba(44,110,127,.25),transparent 70%);
+  animation:pulse 5s ease-in-out infinite;
+}
+.t-wrap{position:relative;z-index:2;text-align:center;padding:20px 24px;}
+.t-eyebrow{color:var(--gold);font-family:Arial,sans-serif;letter-spacing:3px;
+  text-transform:uppercase;font-size:11px;margin-bottom:14px;}
+.t-title{font-size:clamp(30px,7vw,72px);color:#fff;line-height:1.05;margin-bottom:6px;
+  text-shadow:0 0 60px rgba(201,150,46,.35);}
+.t-title span{color:var(--gold-lt);}
+.t-sub{color:#9fb6c6;font-size:clamp(13px,2vw,17px);margin-bottom:28px;max-width:580px;line-height:1.6;}
+.t-credit{color:#7a93a0;font-family:Arial,sans-serif;font-size:13px;margin-bottom:34px;
+  background:rgba(0,0,0,.28);padding:8px 22px;border-radius:20px;
+  border:1px solid rgba(201,150,46,.28);}
+.t-credit b{color:var(--gold-lt);}
+.t-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+.btn-start{
+  background:linear-gradient(135deg,var(--gold),#8a6010);
+  color:#fff;font-size:17px;font-weight:700;
+  padding:15px 44px;border-radius:8px;
+  box-shadow:0 0 32px rgba(201,150,46,.35);
+  transition:.3s;letter-spacing:.5px;font-family:Arial,sans-serif;
+}
+.btn-start:hover{transform:translateY(-3px);box-shadow:0 4px 50px rgba(201,150,46,.6);}
+.btn-reset{background:transparent;color:#7a93a0;font-family:Arial,sans-serif;
+  font-size:13px;padding:8px 16px;border:1px solid rgba(255,255,255,.15);border-radius:6px;}
+.btn-reset:hover{color:#fff;border-color:rgba(255,255,255,.4);}
+.t-saved{margin-top:14px;font-family:Arial,sans-serif;font-size:13px;color:#7a93a0;min-height:20px;}
+
+/* ===== MAP SCREEN ===== */
+#screen-map{
+  flex-direction:column;align-items:center;justify-content:flex-start;
+  background:radial-gradient(ellipse at 30% 35%,#1a3a5c 0%,var(--navy-deep) 72%);
+  overflow-y:auto;padding:80px 20px 40px;
+}
+.map-hdr{text-align:center;margin-bottom:6px;}
+.map-hdr h2{color:var(--gold-lt);font-size:clamp(18px,3.5vw,30px);letter-spacing:1px;}
+.map-sub{color:#9fb6c6;font-family:Arial,sans-serif;font-size:14px;
+  text-align:center;margin-bottom:28px;}
+.map-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:16px;max-width:880px;width:100%;
+}
+.mz{
+  background:linear-gradient(160deg,rgba(22,51,79,.92),rgba(14,36,56,.95));
+  border:2px solid rgba(201,150,46,.28);border-radius:12px;
+  padding:22px 18px 18px;cursor:pointer;transition:.25s;
+  position:relative;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.32);
+}
+.mz:hover:not(.locked){
+  border-color:var(--gold);transform:translateY(-5px);
+  box-shadow:0 14px 36px rgba(201,150,46,.18);
+}
+.mz.locked{opacity:.45;cursor:not-allowed;}
+.mz.done{border-color:rgba(46,125,82,.6);
+  background:linear-gradient(160deg,rgba(22,51,79,.92),rgba(14,46,30,.8));}
+.mz .zi{font-size:38px;display:block;margin-bottom:8px;}
+.mz .zn{color:#fff;font-size:14px;font-weight:700;font-family:Arial,sans-serif;margin-bottom:3px;}
+.mz .zd{color:#7a93a0;font-size:11px;font-family:Arial,sans-serif;}
+.mz .zs{margin-top:10px;color:var(--gold-lt);font-size:17px;letter-spacing:2px;}
+.mz .zlock{position:absolute;top:10px;right:12px;font-size:16px;}
+.zpbar{height:4px;background:rgba(255,255,255,.08);border-radius:2px;margin-top:12px;overflow:hidden;}
+.zpfill{height:100%;background:var(--gold);border-radius:2px;transition:.5s;}
+
+/* ===== ZONE SCREEN ===== */
+#screen-zone{
+  flex-direction:column;background:var(--navy-deep);
+  padding-top:52px;overflow-y:auto;
+}
+#screen-zone::-webkit-scrollbar{width:5px;}
+#screen-zone::-webkit-scrollbar-track{background:var(--navy-deep);}
+#screen-zone::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px;}
+.zhdr{
+  background:linear-gradient(180deg,var(--navy),var(--navy-deep));
+  border-bottom:3px solid var(--gold);
+  padding:22px 36px 18px;
+}
+.zhdr .zeyebrow{font-family:Arial,sans-serif;color:var(--gold);
+  font-size:11px;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:5px;}
+.zhdr h2{font-size:clamp(20px,4vw,34px);color:#fff;margin-bottom:5px;}
+.zhdr p{color:#9fb6c6;font-family:Arial,sans-serif;font-size:13px;max-width:680px;line-height:1.6;}
+.zbody{padding:28px 36px 48px;max-width:900px;margin:0 auto;width:100%;}
+@media(max-width:600px){
+  .zhdr{padding:18px 18px 14px;}
+  .zbody{padding:18px 18px 40px;}
+  .map-grid{grid-template-columns:1fr 1fr;}
+}
+
+/* ===== MINIGAME PANELS ===== */
+.mg{
+  background:var(--paper);border:1px solid #d8c79c;border-radius:12px;
+  padding:26px 24px;margin-bottom:24px;
+  box-shadow:0 6px 22px var(--sh);
+  animation:fadeUp .4s ease both;
+}
+.mg+.mg{animation-delay:.12s;}
+.mg:last-of-type{animation-delay:.22s;}
+.mg-title{font-size:18px;color:var(--navy);margin-bottom:3px;}
+.mg-sub{font-family:Arial,sans-serif;font-size:13px;color:#5b4a33;margin-bottom:16px;line-height:1.5;}
+.mg-inst{
+  background:var(--navy);color:var(--parchment);
+  border-radius:7px;padding:11px 15px;margin-bottom:18px;
+  font-family:Arial,sans-serif;font-size:13px;line-height:1.5;
+  border-left:4px solid var(--gold);
+}
+.mg-inst b{color:var(--gold-lt);}
+
+/* ===== DRAG ITEMS ===== */
+.di{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--navy);color:var(--parchment);
+  padding:9px 14px;border-radius:7px;cursor:grab;
+  border:2px solid rgba(201,150,46,.35);
+  font-family:Arial,sans-serif;font-size:13px;font-weight:600;
+  transition:.15s;margin:5px;user-select:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.2);
+}
+.di:hover{border-color:var(--gold);transform:scale(1.04);}
+.di:active{cursor:grabbing;transform:scale(.97);}
+.di.dragging{opacity:.35;}
+
+/* ===== DROP ZONES ===== */
+.dz{
+  min-height:66px;padding:10px;border-radius:9px;
+  border:2px dashed rgba(201,150,46,.35);
+  background:rgba(22,51,79,.06);
+  transition:.18s;display:flex;flex-wrap:wrap;
+  gap:6px;align-items:center;justify-content:center;
+}
+.dz.over{border-color:var(--gold);background:rgba(201,150,46,.08);}
+.dz.correct{border-color:var(--ok);background:rgba(46,125,82,.08);}
+.dz.wrong{border-color:var(--bad);background:rgba(166,57,44,.08);}
+.dz-ph{color:#9fb6c6;font-family:Arial,sans-serif;font-size:12px;pointer-events:none;}
+
+/* ===== FEEDBACK ===== */
+.fb{
+  display:none;padding:12px 16px;border-radius:7px;
+  font-family:Arial,sans-serif;font-size:13px;margin-top:10px;line-height:1.5;
+}
+.fb.show{display:block;}
+.fb.ok{background:rgba(46,125,82,.12);border:1px solid var(--ok);color:#1a5c34;}
+.fb.bad{background:rgba(166,57,44,.12);border:1px solid var(--bad);color:#7a1c10;}
+
+/* ===== BUTTONS ===== */
+.btn{font-family:Arial,sans-serif;font-size:13px;font-weight:700;
+  padding:9px 22px;border-radius:7px;transition:.2s;cursor:pointer;}
+.btn-gold{background:var(--gold);color:var(--navy-deep);}
+.btn-gold:hover{background:var(--gold-lt);}
+.btn-navy{background:var(--navy);color:var(--parchment);border:1px solid rgba(201,150,46,.4);}
+.btn-navy:hover{background:var(--teal);}
+.btn-ok{background:var(--ok);color:#fff;}
+.btn-ok:hover{background:#236042;}
+
+/* ===== CHOICE QUIZ ===== */
+.qb{margin-bottom:14px;}
+.qb .qt{font-family:Arial,sans-serif;font-weight:700;font-size:14px;
+  color:var(--navy);margin-bottom:8px;}
+.qopt{
+  display:block;width:100%;text-align:left;
+  background:rgba(22,51,79,.05);color:var(--ink);
+  border:2px solid rgba(22,51,79,.18);border-radius:7px;
+  padding:11px 15px;margin-bottom:7px;
+  font-family:Arial,sans-serif;font-size:14px;transition:.15s;
+}
+.qopt:hover:not(:disabled){background:rgba(44,110,127,.1);border-color:var(--teal);}
+.qopt.correct{background:rgba(46,125,82,.18);border-color:var(--ok);color:#1a5c34;font-weight:700;}
+.qopt.wrong{background:rgba(166,57,44,.18);border-color:var(--bad);color:#7a1c10;}
+
+/* ===== INFO CAPSULE ===== */
+.cap{
+  background:var(--navy);color:var(--parchment);
+  border-left:4px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:13px 16px;margin:14px 0 0;
+  font-family:Arial,sans-serif;font-size:13px;line-height:1.6;
+}
+.cap b{color:var(--gold-lt);}
+.cap.hidden{display:none;}
+
+/* ===== DIAGRAM ===== */
+.diag{border-radius:10px;overflow:hidden;box-shadow:0 6px 20px var(--sh);
+  margin:14px 0;background:#05101c;}
+
+/* ===== ORDER ITEMS ===== */
+.ord-item{
+  display:flex;align-items:center;gap:12px;
+  background:var(--navy);color:var(--parchment);
+  padding:11px 15px;border-radius:8px;margin-bottom:7px;
+  border:2px solid rgba(201,150,46,.3);
+  font-family:Arial,sans-serif;font-size:14px;
+  transition:.2s;user-select:none;
+}
+.ord-item .num{
+  width:26px;height:26px;border-radius:50%;
+  background:var(--gold);color:var(--navy-deep);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;flex-shrink:0;
+}
+
+/* ===== ZONE COMPLETE ===== */
+#zone-done{
+  display:none;position:fixed;inset:0;z-index:1800;
+  background:rgba(8,18,30,.88);backdrop-filter:blur(5px);
+  align-items:center;justify-content:center;
+}
+#zone-done.show{display:flex;}
+.zdc{
+  background:linear-gradient(160deg,var(--navy),var(--navy-deep));
+  border:3px solid var(--gold);border-radius:16px;
+  padding:40px 52px;text-align:center;max-width:480px;width:90%;
+  box-shadow:0 0 70px rgba(201,150,46,.25);
+  animation:fadeUp .5s ease both;
+}
+.zdc .dicon{font-size:60px;margin-bottom:14px;}
+.zdc h2{color:var(--gold-lt);font-size:26px;margin-bottom:8px;}
+.zdc p{color:var(--parchment);font-family:Arial,sans-serif;font-size:15px;
+  margin-bottom:22px;line-height:1.6;}
+.zdc .dstars{font-size:38px;margin-bottom:22px;letter-spacing:8px;}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-7px);}75%{transform:translateX(7px);}}
+@keyframes pop{0%{transform:scale(.82);}60%{transform:scale(1.08);}100%{transform:scale(1);}}
+.anim-pop{animation:pop .4s ease both;}
+.anim-shake{animation:shake .3s ease;}
+</style>
+</head>
+<body>
+
+<!-- ===== HUD ===== -->
+<div id="hud">
+  <span class="hbrand">🌍 GeoQuest · La Tierra</span>
+  <span class="hstars" id="h-stars"></span>
+  <span class="hscore" id="h-score">0 pts</span>
+  <button class="hbtn" onclick="goMap()">◀ Mapa</button>
+</div>
+
+<!-- ===== TITLE SCREEN ===== -->
+<div id="screen-title" class="screen active">
+  <canvas id="star-canvas"></canvas>
+  <div class="t-earth-bg"></div>
+  <div class="t-wrap">
+    <p class="t-eyebrow">Geografía · 1.º año · Colegio N.º 9 "Urquiza"</p>
+    <h1 class="t-title">GEOQUEST:<br><span>La Tierra en Peligro</span></h1>
+    <p class="t-sub">El planeta necesita tu ayuda. Recorré sus 5 zonas, resolvé los desafíos científicos y restaurá el equilibrio natural de la Tierra.</p>
+    <p class="t-credit">Prof. <b>Nazareno Cruz Sosa</b> · Geografía · 1.er año</p>
+    <div class="t-btns">
+      <button class="btn-start" onclick="startGame()">⚡ COMENZAR EXPEDICIÓN</button>
+      <button class="btn-reset" onclick="resetGame()">Nueva partida</button>
+    </div>
+    <p class="t-saved" id="t-saved"></p>
+  </div>
+</div>
+
+<!-- ===== MAP SCREEN ===== -->
+<div id="screen-map" class="screen">
+  <div class="map-hdr"><h2>🗺️ MAPA DE ZONAS</h2></div>
+  <p class="map-sub" id="map-sub">Explorá cada zona y resolvé sus desafíos.</p>
+  <div class="map-grid" id="map-grid"></div>
+</div>
+
+<!-- ===== ZONE SCREEN ===== -->
+<div id="screen-zone" class="screen">
+  <div class="zhdr" id="zhdr"></div>
+  <div class="zbody" id="zbody"></div>
+</div>
+
+<!-- ===== ZONE COMPLETE ===== -->
+<div id="zone-done">
+  <div class="zdc">
+    <div class="dicon" id="zd-icon">🌟</div>
+    <h2 id="zd-title">¡Zona completada!</h2>
+    <p id="zd-msg"></p>
+    <div class="dstars" id="zd-stars">⭐⭐⭐</div>
+    <button class="btn btn-gold anim-pop" onclick="closeDone()">Volver al mapa →</button>
+  </div>
+</div>
+
+<script>
+/* ======================================================
+   DATA — Zones
+   ====================================================== */
+const ZONES=[
+  {id:'z1',icon:'🌐',name:'Movimientos Planetarios',
+   desc:'Rotación · Traslación · Día y noche · Estaciones',
+   hdr:'Zona 1: Movimientos de la Tierra',
+   intro:'Los movimientos del planeta se han confundido. Demostrá que conocés la diferencia entre rotación y traslación para restaurar los ciclos.',
+   games:['g_match_mov','g_dianoche','g_estaciones']},
+
+  {id:'z2',icon:'🌿',name:'Componentes del Ambiente',
+   desc:'Litosfera · Hidrosfera · Atmósfera · Biosfera',
+   hdr:'Zona 2: El Ambiente Natural',
+   intro:'Las cuatro esferas del planeta están mezcladas. Clasificá los elementos de la naturaleza para restaurar cada componente.',
+   games:['g_esferas','g_esferas_q','g_ambiente_q2']},
+
+  {id:'z3',icon:'🌋',name:'Corteza Tectónica',
+   desc:'Capas · Placas · Volcanes · Sismos',
+   hdr:'Zona 3: La Corteza Terrestre',
+   intro:'Las placas tectónicas están inmóviles. Identificá las capas internas y vinculá cada movimiento con su consecuencia geológica.',
+   games:['g_capas','g_placas','g_sismos_q']},
+
+  {id:'z4',icon:'⛰️',name:'Formas del Relieve',
+   desc:'Montañas · Llanuras · Mesetas · Relieve submarino',
+   hdr:'Zona 4: El Relieve',
+   intro:'Las formas del terreno están mezcladas entre continentes y océanos. Clasificá el relieve terrestre y submarino.',
+   games:['g_relieve','g_relieve_q','g_relieve_arg']},
+
+  {id:'z5',icon:'💧',name:'Aguas del Planeta',
+   desc:'Océanos · Ríos · Glaciares · Ciclo del agua',
+   hdr:'Zona 5: Las Aguas',
+   intro:'El ciclo del agua está roto. Clasificá las aguas del planeta y reconstruí el ciclo para restaurar el equilibrio hídrico.',
+   games:['g_aguas','g_ciclo','g_aguas_arg']}
+];
+
+/* ======================================================
+   STATE
+   ====================================================== */
+let S={score:0,done:{},cur:null};
+let ZS={};  // per-zone minigame scores
+let QA={};  // per-zone quiz answers
+
+function save(){try{localStorage.setItem('gq3',JSON.stringify(S));}catch(e){}}
+function load(){try{const d=localStorage.getItem('gq3');if(d)S=JSON.parse(d);}catch(e){}}
+
+/* ======================================================
+   SCENE
+   ====================================================== */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+  document.getElementById('hud').className=id==='title'?'':'show';
+  updHUD();
+}
+function updHUD(){
+  const n=Object.keys(S.done).length;
+  document.getElementById('h-stars').textContent='⭐'.repeat(n)+'☆'.repeat(5-n);
+  document.getElementById('h-score').textContent=S.score+' pts';
+}
+
+/* ======================================================
+   TITLE
+   ====================================================== */
+function initTitle(){
+  load();
+  const n=Object.keys(S.done).length;
+  document.getElementById('t-saved').textContent=
+    n>0?'📂 Partida guardada — '+n+'/5 zonas completadas · '+S.score+' pts':'';
+  initStars();
+}
+function startGame(){goMap();}
+function resetGame(){
+  if(!confirm('¿Resetear partida? Se borrará el progreso.'))return;
+  S={score:0,done:{},cur:null};save();
+  document.getElementById('t-saved').textContent='';
+}
+function initStars(){
+  const c=document.getElementById('star-canvas');
+  c.width=window.innerWidth;c.height=window.innerHeight;
+  const ctx=c.getContext('2d'),pts=[];
+  for(let i=0;i<180;i++)pts.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.4+.4,p:Math.random()*Math.PI*2});
+  (function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    pts.forEach(p=>{p.p+=.006;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(227,192,103,'+(.25+.25*Math.sin(p.p))+')';ctx.fill();});
+    requestAnimationFrame(draw);
+  })();
+}
+
+/* ======================================================
+   MAP
+   ====================================================== */
+function goMap(){
+  ZS={};QA={};
+  renderMap();showScreen('map');
+}
+function renderMap(){
+  const g=document.getElementById('map-grid');
+  const n=Object.keys(S.done).length;
+  document.getElementById('map-sub').textContent=
+    n===5?'¡Completaste todas las zonas! Puntaje: '+S.score+' pts':
+    'Completadas: '+n+'/5 · Puntaje: '+S.score+' pts';
+  g.innerHTML=ZONES.map((z,i)=>{
+    const locked=false;
+    const comp=!!S.done[z.id];
+    const st=comp?(S.done[z.id].stars||3):0;
+    return `<div class="mz${locked?' locked':''}${comp?' done':''}"
+      onclick="${locked?'alert(\"🔒 Completá la zona anterior primero.\")':'openZone(\''+z.id+'\')'}"
+      title="${locked?'Bloqueada':''}">
+      ${locked?'<span class="zlock">🔒</span>':''}
+      <span class="zi">${z.icon}</span>
+      <div class="zn">${z.name}</div>
+      <div class="zd">${z.desc}</div>
+      <div class="zs">${comp?'⭐'.repeat(st)+'☆'.repeat(3-st):'○ ○ ○'}</div>
+      <div class="zpbar"><div class="zpfill" style="width:${comp?100:0}%"></div></div>
+    </div>`;
+  }).join('');
+}
+
+/* ======================================================
+   ZONE
+   ====================================================== */
+function openZone(id){
+  const z=ZONES.find(x=>x.id===id);if(!z)return;
+  S.cur=id;ZS={};QA={};
+  document.getElementById('zhdr').innerHTML=
+    `<p class="zeyebrow">${z.icon} GeoQuest — Zona activa</p>
+     <h2>${z.hdr}</h2><p>${z.intro}</p>`;
+  const body=document.getElementById('zbody');
+  body.innerHTML='';
+  z.games.forEach((gid,i)=>{
+    const p=document.createElement('div');
+    p.className='mg';p.id='mg-'+gid;
+    p.style.animationDelay=(i*.14)+'s';
+    body.appendChild(p);
+    MG[gid]&&MG[gid](p);
+  });
+  // finish button
+  const fb=document.createElement('div');
+  fb.style.cssText='text-align:center;margin-bottom:32px;';
+  fb.innerHTML=`<button class="btn btn-gold" style="font-size:15px;padding:13px 36px;" onclick="finishZone()">
+    ${z.icon} Completar zona y continuar →</button>`;
+  body.appendChild(fb);
+  showScreen('zone');
+  document.getElementById('screen-zone').scrollTop=0;
+}
+
+function solved(gid,pts){
+  if(ZS[gid]!=null)return;
+  ZS[gid]=pts;
+}
+
+function finishZone(){
+  const z=ZONES.find(x=>x.id===S.cur);
+  const pts=Object.values(ZS).reduce((a,b)=>a+b,0);
+  const n=Object.values(ZS).filter(v=>v>0).length;
+  const tot=z.games.length;
+  const stars=n>=tot?3:(n>=Math.ceil(tot/2)?2:1);
+  S.score+=pts;
+  S.done[S.cur]={stars};
+  save();
+  document.getElementById('zd-icon').textContent=z.icon;
+  document.getElementById('zd-title').textContent='¡'+z.name+' restaurada!';
+  const zi=ZONES.findIndex(x=>x.id===S.cur);
+  document.getElementById('zd-msg').textContent=
+    'Resolviste '+n+' de '+tot+' desafíos y ganaste '+pts+' puntos.'+
+    (zi<4?' La siguiente zona está desbloqueada.':' ¡Completaste el juego!');
+  document.getElementById('zd-stars').textContent='⭐'.repeat(stars)+'☆'.repeat(3-stars);
+  document.getElementById('zone-done').className='show';
+}
+function closeDone(){
+  document.getElementById('zone-done').className='';
+  goMap();
+}
+
+/* ======================================================
+   SHARED UI HELPERS
+   ====================================================== */
+function showFB(id,msg,ok){
+  const el=document.getElementById(id);if(!el)return;
+  el.className='fb '+(ok?'ok':'bad')+' show';
+  el.innerHTML=msg;
+}
+function showCap(id){
+  const el=document.getElementById(id);
+  if(el){el.classList.remove('hidden');el.classList.add('anim-pop');}
+}
+
+/* ======================================================
+   DRAG & DROP HELPERS
+   ====================================================== */
+function onDS(ev){
+  ev.dataTransfer.setData('text/plain',ev.currentTarget.dataset.v);
+  setTimeout(()=>ev.currentTarget.classList.add('dragging'),0);
+}
+function onDO(ev){ev.preventDefault();ev.currentTarget.classList.add('over');}
+function onDL(ev){ev.currentTarget.classList.remove('over');}
+
+/* ======================================================
+   QUIZ HELPER
+   ====================================================== */
+function mkQuiz(containerId,gid,qs,ptsEach){
+  const el=document.getElementById(containerId);if(!el)return;
+  el.innerHTML=qs.map((q,i)=>`
+    <div class="qb" id="qb-${gid}-${i}">
+      <p class="qt">${i+1}. ${q.q}</p>
+      ${q.o.map((o,j)=>`<button class="qopt" onclick="ansQ('${gid}',${i},${j},${q.c},'${esc(q.x)}',${qs.length},${ptsEach})">${o}</button>`).join('')}
+      <div class="fb" id="qf-${gid}-${i}"></div>
+    </div>`).join('');
+}
+function esc(s){return s.replace(/'/g,"&#39;").replace(/"/g,'&quot;');}
+function ansQ(gid,qi,chosen,correct,exp,total,pts){
+  const key=gid+qi;
+  if(QA[key]!=null)return;
+  QA[key]=chosen===correct?1:0;
+  const blk=document.getElementById('qb-'+gid+'-'+qi);
+  blk.querySelectorAll('.qopt').forEach(b=>b.disabled=true);
+  const btns=blk.querySelectorAll('.qopt');
+  if(chosen===correct)btns[chosen].classList.add('correct');
+  else{btns[chosen].classList.add('wrong');btns[correct].classList.add('correct');}
+  showFB('qf-'+gid+'-'+qi,(chosen===correct?'✅ ':'❌ ')+exp,chosen===correct);
+  // check all answered
+  let done=0,corr=0;
+  for(let i=0;i<total;i++){if(QA[gid+i]!=null){done++;corr+=QA[gid+i];}}
+  if(done===total)solved(gid,corr*pts);
+}
+
+/* ======================================================
+   MINIGAMES
+   ====================================================== */
+const MG={};
+
+/* ─── G1: Match Movimiento → Consecuencia ─── */
+MG.g_match_mov=function(el){
+  el.innerHTML=`
+  <h3 class="mg-title">🌐 Desafío 1 · Rotación y Traslación</h3>
+  <p class="mg-sub">Cada movimiento de la Tierra tiene una consecuencia distinta.</p>
+  <div class="mg-inst"><b>Instrucción:</b> Arrastrá cada movimiento hacia su consecuencia correcta.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div>
+      <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#5b4a33;margin-bottom:8px;">MOVIMIENTOS</p>
+      <div id="src-mov">
+        <div class="di" draggable="true" data-v="rot" ondragstart="onDS(event)" ondragend="this.classList.remove('dragging')">🔄 Rotación</div>
+        <div class="di" draggable="true" data-v="tras" ondragstart="onDS(event)" ondragend="this.classList.remove('dragging')">🌍 Traslación</div>
+      </div>
+    </div>
+    <div>
+      <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#5b4a33;margin-bottom:8px;">CONSECUENCIAS</p>
+      <p style="font-family:Arial,sans-serif;font-size:12px;color:#5b4a33;margin-bottom:4px;">☀️ Día y noche</p>
+      <div class="dz" id="dz-dn" data-acc="rot"
+        ondragover="onDO(event)" ondragleave="onDL(event)" ondrop="dropMov(event)">
+        <span class="dz-ph">Soltá aquí</span></div>
+      <p style="font-family:Arial,sans-serif;font-size:12px;color:#5b4a33;margin:10px 0 4px">🍂 Estaciones del año</p>
+      <div class="dz" id="dz-est" data-acc="tras"
+        ondragover="onDO(event)" ondragleave="onDL(event)" ondrop="dropMov(event)">
+        <span class="dz-ph">Soltá aquí</span></div>
+    </div>
+  </div>
+  <div class="fb" id="fb-mov"></div>
+  <div class="cap hidden" id="cap-mov">
+    <b>¡Correcto!</b> La <b>rotación</b> (giro sobre el eje, 24 hs) produce el <b>día y la noche</b>.
+    La <b>traslación</b> (viaje alrededor del Sol, 365 días) produce las <b>estaciones del año</b>.
+    Tip: "rotar" = girar; "trasladarse" = viajar.
+  </div>`;
+  el._mc=0;
+};
+function dropMov(ev){
+  ev.preventDefault();
+  const v=ev.dataTransfer.getData('text/plain');
+  const t=ev.currentTarget;
+  t.classList.remove('over');
+  if(t.dataset.acc===v){
+    t.innerHTML=`<div class="di" style="cursor:default;margin:0">${v==='rot'?'🔄 Rotación':'🌍 Traslación'}</div>`;
+    t.classList.add('correct');
+    document.querySelector('#src-mov .di[data-v="'+v+'"]')?.remove();
+    const p=t.closest('.mg');
+    p._mc=(p._mc||0)+1;
+    if(p._mc>=2){showFB('fb-mov','✅ ¡Perfecto! Conectaste ambos movimientos correctamente.',true);showCap('cap-mov');solved('g_match_mov',30);}
+  } else {
+    t.classList.add('anim-shake');
+    showFB('fb-mov','❌ Incorrecto. Pensá: ¿cuál movimiento dura 24 horas?',false);
+    setTimeout(()=>t.classList.remove('anim-shake'),400);
+  }
+}
+
+/* ─── G2: Día y noche — visual + quiz ─── */
+MG.g_dianoche=function(el){
+  el.innerHTML=`
+  <h3 class="mg-title">☀️ Desafío 2 · El día y la noche</h3>
+  <p class="mg-sub">La rotación produce la alternancia entre el día y la noche.</p>
+  <div class="diag">
+    <svg viewBox="0 0 620 200" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+      <rect width="620" height="200" fill="#05101c"/>
+      <g fill="#e3c067" opacity=".35">
+        <circle cx="40" cy="25" r="1.5"/><circle cx="140" cy="12" r="1"/><circle cx="260" cy="35" r="1.5"/>
+        <circle cx="380" cy="18" r="1"/><circle cx="490" cy="28" r="1.5"/><circle cx="580" cy="45" r="1"/>
+        <circle cx="70" cy="170" r="1"/><circle cx="200" cy="185" r="1.5"/><circle cx="330" cy="178" r="1"/>
+        <circle cx="500" cy="168" r="1.5"/>
+      </g>
+      <!-- Sol -->
+      <circle cx="85" cy="100" r="36" fill="#e3c067"/>
+      <g stroke="#e3c067" stroke-width="1.8" opacity=".65">
+        <line x1="85" y1="50" x2="85" y2="60"/><line x1="85" y1="140" x2="85" y2="150"/>
+        <line x1="38" y1="100" x2="48" y2="100"/><line x1="122" y1="100" x2="132" y2="100"/>
+        <line x1="52" y1="67" x2="59" y2="74"/><line x1="111" y1="126" x2="118" y2="133"/>
+        <line x1="52" y1="133" x2="59" y2="126"/><line x1="111" y1="74" x2="118" y2="67"/>
+      </g>
+      <text x="85" y="105" text-anchor="middle" font-size="12" fill="#16334f" font-weight="700">SOL</text>
+      <!-- Rayos -->
+      <line x1="121" y1="100" x2="330" y2="100" stroke="#e3c067" stroke-width="1.2" stroke-dasharray="4 3" opacity=".4"/>
+      <!-- Tierra -->
+      <circle cx="400" cy="100" r="62" fill="#1f5f7a"/>
+      <g fill="#4a7a2a">
+        <path d="M372,86 Q390,78 408,93 L404,112 L374,110 Z"/>
+        <path d="M413,98 Q432,93 428,118 L413,115 Z"/>
+        <path d="M365,118 Q376,123 370,134 L352,130 Z"/>
+      </g>
+      <!-- Noche -->
+      <path d="M400,38 Q460,38 460,100 Q460,162 400,162 Z" fill="rgba(0,0,0,.7)"/>
+      <!-- Eje -->
+      <line x1="400" y1="30" x2="400" y2="170" stroke="#c9962e" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <!-- Flecha rotación -->
+      <path d="M335,80 Q310,100 335,120" fill="none" stroke="#e3c067" stroke-width="2.2"/>
+      <polygon points="335,120 328,111 340,112" fill="#e3c067"/>
+      <text x="306" y="105" text-anchor="middle" font-size="10" fill="#e3c067">Gira →</text>
+      <!-- Labels -->
+      <text x="372" y="192" text-anchor="middle" font-size="12" fill="#e3c067" font-weight="700">DÍA</text>
+      <text x="433" y="192" text-anchor="middle" font-size="12" fill="#7a93a0" font-weight="700">NOCHE</text>
+    </svg>
+  </div>
+  <div id="dn-q"></div>`;
+  mkQuiz('dn-q','g_dianoche',[
+    {q:'¿Qué movimiento produce el día y la noche?',o:['Traslación','Rotación','La inclinación del eje'],c:1,x:'La rotación hace girar la Tierra cada 24 hs. La cara que mira al Sol tiene día; la opuesta, noche.'},
+    {q:'¿Cuánto dura la rotación completa de la Tierra?',o:['365 días','12 horas','Aproximadamente 24 horas'],c:2,x:'Una rotación completa dura aprox. 24 horas — lo que llamamos "un día".'},
+  ],20);
+};
+
+/* ─── G3: Estaciones — ordenar ─── */
+const SEA=[
+  {id:'pri',icon:'🌸',label:'Primavera'},
+  {id:'ver',icon:'☀️',label:'Verano'},
+  {id:'oto',icon:'🍂',label:'Otoño'},
+  {id:'inv',icon:'❄️',label:'Invierno'},
+];
+const SEA_OK=['pri','ver','oto','inv'];
+MG.g_estaciones=function(el){
+  const shuffled=[...SEA].sort(()=>Math.random()-.5);
+  el.innerHTML=`
+  <h3 class="mg-title">🍂 Desafío 3 · Las estaciones del año</h3>
+  <p class="mg-sub">La traslación y la inclinación del eje producen las 4 estaciones.</p>
+  <div class="mg-inst"><b>Instrucción:</b> Hacé clic en las estaciones en el orden correcto del año, comenzando por Primavera.</div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0" id="sea-btns">
+    ${shuffled.map(s=>`<button class="btn btn-navy" style="flex:1;min-width:120px;padding:14px 10px;font-size:14px;text-align:center"
+      data-sid="${s.id}" onclick="pickSea(this,'${s.id}')">${s.icon}<br>${s.label}</button>`).join('')}
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;min-height:48px;padding:10px;border:2px dashed rgba(201,150,46,.35);border-radius:8px;align-items:center;margin-bottom:12px" id="sea-order">
+    <span style="color:#9fb6c6;font-family:Arial,sans-serif;font-size:12px">Orden elegido:</span>
+  </div>
+  <button class="btn btn-gold" onclick="checkSea()">Verificar orden</button>
+  <div class="fb" id="fb-sea"></div>
+  <div class="cap hidden" id="cap-sea">
+    <b>Las 4 estaciones</b> se producen porque el eje terrestre está inclinado ~23.5°.
+    A lo largo del año, distintas partes reciben más o menos luz solar.
+    <b>Orden:</b> Primavera → Verano → Otoño → Invierno.
+  </div>`;
+  el._seaPicked=[];
+};
+function pickSea(btn,id){
+  const mg=btn.closest('.mg');
+  if(!mg._seaPicked)mg._seaPicked=[];
+  if(mg._seaPicked.includes(id))return;
+  mg._seaPicked.push(id);
+  btn.disabled=true;btn.style.opacity='.45';
+  const s=SEA.find(x=>x.id===id);
+  const chip=document.createElement('span');
+  chip.className='di';chip.style.cssText='margin:0;cursor:default';
+  chip.textContent=mg._seaPicked.length+'. '+s.icon+' '+s.label;
+  document.getElementById('sea-order').appendChild(chip);
+  window._seaMG=mg;
+}
+function checkSea(){
+  const mg=window._seaMG||document.querySelector('.mg[id="mg-g_estaciones"]');
+  const picked=mg?mg._seaPicked:[];
+  if(picked.length<4){showFB('fb-sea','Elegí las 4 estaciones primero.',false);return;}
+  if(picked.every((v,i)=>v===SEA_OK[i])){
+    showFB('fb-sea','✅ ¡Correcto! Primavera → Verano → Otoño → Invierno.',true);
+    showCap('cap-sea');solved('g_estaciones',25);
+  } else {
+    showFB('fb-sea','❌ El orden no es correcto. Pista: el año empieza con el planeta "despertando" (Primavera).',false);
+    mg._seaPicked=[];
+    document.querySelectorAll('#sea-btns button').forEach(b=>{b.disabled=false;b.style.opacity='1';});
+    document.getElementById('sea-order').innerHTML=
+      '<span style="color:#9fb6c6;font-family:Arial,sans-serif;font-size:12px">Orden elegido:</span>';
+  }
+}
+
+/* ─── G4: Clasificar esferas ─── */
+const ESFERA_ITEMS=[
+  {id:'mont',l:'⛰️ Montaña',sp:'lito'},{id:'oce',l:'🌊 Océano',sp:'hidro'},
+  {id:'arb',l:'🌳 Árbol',sp:'bio'},{id:'vien',l:'💨 Viento',sp:'atmo'},
+  {id:'rio',l:'🏞️ Río',sp:'hidro'},{id:'roc',l:'🪨 Roca',sp:'lito'},
+  {id:'paj',l:'🐦 Pájaro',sp:'bio'},{id:'nub',l:'☁️ Nube',sp:'atmo'},
+];
+const ESFERA_ZONES=[
+  {id:'lito',l:'🪨 Litosfera',c:'#7a5c20'},
+  {id:'hidro',l:'💧 Hidrosfera',c:'#1f5f7a'},
+  {id:'atmo',l:'🌬️ Atmósfera',c:'#5a8bb0'},
+  {id:'bio',l:'🌱 Biosfera',c:'#3e7d4f'},
+];
+MG.g_esferas=function(el){
+  el.innerHTML=`
+  <h3 class="mg-title">🌿 Desafío 4 · Clasificar el ambiente</h3>
+  <p class="mg-sub">Los elementos de la naturaleza deben volver a su componente correcto.</p>
+  <div class="mg-inst"><b>Instrucción:</b> Arrastrá cada elemento a la esfera correcta.</div>
+  <div style="display:flex;flex-wrap:wrap;gap:7px;padding:12px;background:var(--navy);border-radius:8px;margin-bottom:16px" id="esf-src">
+    ${ESFERA_ITEMS.map(x=>`<div class="di" draggable="true" data-v="${x.id}" ondragstart="onDS(event)" ondragend="this.classList.remove('dragging')">${x.l}</div>`).join('')}
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    ${ESFERA_ZONES.map(z=>`
+    <div>
+      <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:${z.c};margin-bottom:5px">${z.l}</p>
+      <div class="dz" data-sp="${z.id}" id="dz-sp-${z.id}" style="border-color:${z.c}40;min-height:80px"
+        ondragover="onDO(event)" ondragleave="onDL(event)" ondrop="dropEsf(event)">
+        <span class="dz-ph">Soltá aquí</span></div>
+    </div>`).join('')}
+  </div>
+  <button class="btn btn-gold" style="margin-top:14px" onclick="checkEsf()">Verificar</button>
+  <div class="fb" id="fb-esf"></div>
+  <div class="cap hidden" id="cap-esf">
+    <b>Litosfera</b> (tierra sólida: rocas, montañas) · <b>Hidrosfera</b> (toda el agua: océanos, ríos) ·
+    <b>Atmósfera</b> (el aire: viento, nubes) · <b>Biosfera</b> (seres vivos: árboles, aves)
+  </div>`;
+};
+function dropEsf(ev){
+  ev.preventDefault();
+  const v=ev.dataTransfer.getData('text/plain');
+  const t=ev.currentTarget;t.classList.remove('over');
+  const item=ESFERA_ITEMS.find(x=>x.id===v);if(!item)return;
+  t.querySelectorAll('.dz-ph').forEach(p=>p.remove());
+  const c=document.createElement('div');
+  c.className='di';c.style.cssText='margin:3px;cursor:default';
+  c.dataset.v=v;c.dataset.sp=item.sp;c.textContent=item.l;
+  t.appendChild(c);
+  document.querySelector('#esf-src .di[data-v="'+v+'"]')?.remove();
+}
+function checkEsf(){
+  let wrong=0;
+  ESFERA_ZONES.forEach(z=>{
+    document.getElementById('dz-sp-'+z.id).querySelectorAll('.di').forEach(chip=>{
+      if(chip.dataset.sp!==z.id){wrong++;chip.style.border='2px solid var(--bad)';}
+      else chip.style.border='2px solid var(--ok)';
+    });
+  });
+  if(document.querySelectorAll('#esf-src .di').length>0){
+    showFB('fb-esf','Clasificá todos los elementos primero.',false);return;
+  }
+  if(wrong===0){showFB('fb-esf','✅ ¡Perfecto! Clasificaste correctamente los 8 elementos.',true);showCap('cap-esf');solved('g_esferas',35);}
+  else showFB('fb-esf','❌ '+wrong+' elemento(s) en la esfera incorrecta (marcados en rojo).',false);
+}
+
+/* ─── G5: Esferas quiz ─── */
+MG.g_esferas_q=function(el){
+  el.innerHTML=`
+  <h3 class="mg-title">🌍 Desafío 5 · Preguntas sobre las esferas</h3>
+  <p class="mg-sub">Verificá que entendés los cuatro componentes del ambiente.</p>
+  <div id="esq-q"></div>`;
+  mkQuiz('esq-q','g_esferas_q',[
+    {q:'¿Qué capa incluye toda el agua del planeta (océanos, ríos, glaciares)?',o:['Litosfera','Atmósfera','Hidrosfera'],c:2,x:'La hidrosfera (de "hidro" = agua) incluye océanos, mares, ríos, lagos, glaciares y aguas subterráneas.'},
+    {q:'Un árbol, un pájaro y una bacteria pertenecen a...',o:['La litosfera','La biosfera','La atmósfera'],c:1,x:'La biosfera (de "bio" = vida) incluye todos los seres vivos: plantas, animales, hongos y personas.'},
+    {q:'¿Qué función cumple la atmósfera para los seres vivos?',o:['Almacenar agua','Filtrar los rayos peligrosos del Sol y permitir la respiración','Sostener las montañas'],c:1,x:'La atmósfera filtra los rayos UV, regula la temperatura y aporta el oxígeno que respiramos.'},
+    {q:'El suelo, las rocas y los continentes forman...',o:['La biosfera','La hidrosfera','La litosfera'],c:2,x:'La litosfera (de "litos" = piedra) es la parte sólida del planeta: rocas, suelo, montañas y corteza.'},
+  ],20);
+};
+
+/* ─── G6: Capas de la Tierra — click interactivo ─── */
+const CAPA_INFO={
+  cor:{t:'🪨 Corteza terrestre',x:'La capa más <b>fina</b> del planeta (5 a 70 km). Es donde vivimos. Está dividida en <b>placas tectónicas</b> que se mueven lentamente. Hay corteza oceánica (más delgada y densa) y continental (más gruesa y liviana).'},
+  man:{t:'🔥 Manto',x:'La capa más <b>gruesa</b>. Está formada por roca muy caliente, en parte semi-líquida llamada <b>magma</b>. El magma puede ascender y salir a la superficie como lava en los volcanes.'},
+  nuc:{t:'⚙️ Núcleo',x:'La parte más <b>profunda y caliente</b> del planeta. Está formado principalmente por <b>hierro y níquel</b>. Tiene núcleo externo (líquido) e interno (sólido). Genera el campo magnético terrestre.'},
+};
+MG.g_capas=function(el){
+  el.innerHTML=`
+  <h3 class="mg-title">🌋 Desafío 6 · Capas internas de la Tierra</h3>
+  <p class="mg-sub">La Tierra tiene capas internas como las de una cebolla.</p>
+  <div class="mg-inst"><b>Instrucción:</b> Tocá cada capa del diagrama para leer su información. Luego respondé las preguntas.</div>
+  <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+    <div class="diag" style="flex:0 0 auto;max-width:280px">
+      <svg viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+        <rect width="280" height="280" fill="#05101c"/>
+        <!-- Corteza (anillo externo) - hacemos un path de media esfera visible -->
+        <circle cx="140" cy="140" r="118" fill="#3a6090" stroke="#5a8bb0" stroke-width="1" style="cursor:pointer" onclick="showCapaInfo('cor')"/>
+        <circle cx="140" cy="140" r="100" fill="#d4732a" stroke="#7a3a14" stroke-width="1" style="cursor:pointer" onclick="showCapaInfo('man')"/>
+        <circle cx="140" cy="140" r="55" fill="#d4a843" stroke="#7a5a20" stroke-width="1" style="cursor:pointer" onclick="showCapaInfo('nuc')"/>
+        <!-- Labels dentro -->
+        <text x="140" y="145" text-anchor="middle" font-size="13" fill="#16334f" font-weight="700" pointer-events="none">NÚCLEO</text>
+        <text x="140" y="195" text-anchor="middle" font-size="11" fill="#fff" font-weight="700" pointer-events="none">MANTO</text>
+        <text x="140" y="242" text-anchor="middle" font-size="10" fill="#cfe0e2" font-weight="700" pointer-events="none">CORTEZA</text>
+        <text x="140" y="270" text-anchor="middle" font-size="9" fill="#7a93a0" pointer-events="none">Tocá cada capa ↑</text>
+      </svg>
+    </div>
+    <div style="flex:1;min-width:180px">
+      <div id="capa-info" class="cap" style="margin:0">Tocá una capa para ver su información.</div>
+    </div>
+  </div>
+  <div style="margin-top:18px" id="cap-q"></div>`;
+  mkQuiz('cap-q','g_capas',[
+    {q:'¿Cuál es la capa más fina de la Tierra?',o:['El manto','El núcleo','La corteza terrestre'],c:2,x:'La corteza es la capa más fina (5 a 70 km). El manto es la más gruesa y el núcleo, la más caliente.'},
+    {q:'¿Qué material semi-líquido forma parte del manto?',o:['Agua','Magma','Hielo comprimido'],c:1,x:'El manto contiene magma (roca fundida). Cuando sale a la superficie se llama lava.'},
+  ],20);
+};
+function showCapaInfo(id){
+  const d=CAPA_INFO[id];
+  const el=document.getElementById('capa-info');
+  el.innerHTML='<b>'+d.t+'</b><br>'+d.x;
+  el.classList.remove('hidden');
+  el.classList.add('anim-pop');
+  setTimeout(()=>el.classList.remove('anim-pop'),500);
+}
+
+/* ─── G7: Placas tectónicas ─── */
+MG.g_placas=function(el){
+  const casos=[
+    {id:'chq',icon:'⛰️',title:'Placas que CHOCAN',op:['Forman cordilleras y causan terremotos','Producen tsunamis en el océano','Crean desiertos'],c:0,x:'Cuando dos placas chocan, una se eleva y forma montañas (ej: los Andes). El choque también genera terremotos.'},
+    {id:'roz',icon:'⚡',title:'Placas que se ROZAN',op:['Forman volcanes','Generan terremotos','Producen lluvias intensas'],c:1,x:'Cuando dos placas se deslizan lateralmente rozándose, liberan energía que produce terremotos (ej: falla de San Andrés).'},
+    {id:'sep',icon:'🌊',title:'Placas que SE SEPARAN',op:['Forman montañas continentales','Crean aguas subterráneas','Forman dorsales oceánicas y volcanes'],c:2,x:'Al separarse, el magma sube y crea nuevas dorsales oceánicas y volcanes submarinos. Así se renueva la corteza.'},
+  ];
+  el.innerHTML=`
+  <h3 class="mg-title">🌋 Desafío 7 · Placas tectónicas y sus efectos</h3>
+  <p class="mg-sub">Las placas se mueven lentamente pero producen fenómenos gigantescos.</p>
+  <div class="mg-inst"><b>Instrucción:</b> Para cada tipo de movimiento, elegí el efecto correcto.</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:4px">
+    ${casos.map(c=>`
+    <div style="background:var(--navy);border-radius:10px;padding:16px;text-align:center">
+      <div style="font-size:30px;margin-bottom:8px">${c.icon}</div>
+      <p style="color:var(--gold-lt);font-family:Arial,sans-serif;font-size:12px;font-weight:700;margin-bottom:12px">${c.title}</p>
+      ${c.op.map((o,j)=>`<button class="qopt" style="font-size:13px" onclick="checkPlaca(this,'${c.id}',${j},${c.c},'${esc(c.x)}')">${o}</button>`).join('')}
+      <div class="fb" id="fb-placa-${c.id}"></div>
+    </div>`).join('')}
+  </div>
+  <div class="cap hidden" id="cap-placas">
+    <b>Las placas tectónicas</b> se mueven unos cm por año (igual que crecen tus uñas).
+    <b>Choque</b> → cordilleras y terremotos (los Andes: placa de Nazca + placa Sudamericana) ·
+    <b>Roce</b> → terremotos ·
+    <b>Separación</b> → dorsales oceánicas y volcanes submarinos.
+  </div>`;
+  el._placSol=0;
+};
+function checkPlaca(btn,id,chosen,correct,exp){
+  const grp=btn.closest('div');
+  if(grp._done)return;grp._done=true;
+  grp.querySelectorAll('.qopt').forEach(b=>b.disabled=true);
+  if(chosen===correct)btn.classList.add('correct');
+  else{btn.classList.add('wrong');grp.querySelectorAll('.qopt')[correct].classList.add('correct');}
+  showFB('fb-placa-'+id,(chosen===correct?'✅ ':'❌ ')+exp,chosen===correct);
+  const mg=btn.closest('.mg');
+  mg._placSol=(mg._placSol||0)+1;
+  if(mg._placSol>=3){showCap('cap-placas');solved('g_placas',30);}
+}
+
+/* ─── G8: Clasificar relieve ─── */
+const REL_ITEMS=[
+  {id:'mont',l:'⛰️ Montaña',t:'cont'},{id:'llan',l:'🟩 Llanura',t:'cont'},
+  {id:'mes',l:'🏔️ Meseta',t:'cont'},{id:'val',l:'🏞️ Valle',t:'cont'},
+  {id:'cos',l:'🌅 Costa',t:'cont'},{id:'fos',l:'🕳️ Fosa marina',t:'sub'},
+  {id:'dor',l:'〰️ Dorsal oceánica',t:'sub'},{id:'pla',l:'📊 Plataforma continental',t:'sub'},
+  {id:'abi',l:'🟦 Llanura abisal',t:'sub'},
+];
+MG.g_relieve=function(el){
+  el.innerHTML=`
+  <h3 class="mg-title">⛰️ Desafío 8 · Clasificar el relieve</h3>
+  <p class="mg-sub">El relieve terrestre tiene formas continentales (en tierra) y submarinas (en el océano).</p>
+  <div class="mg-inst"><b>Instrucción:</b> Arrastrá cada forma hacia la categoría correcta.</div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;padding:12px;background:var(--navy);border-radius:8px;margin-bottom:14px" id="rel-src">
+    ${REL_ITEMS.map(x=>`<div class="di" draggable="true" data-v="${x.id}" data-t="${x.t}" ondragstart="onDS(event)" ondragend="this.classList.remove('dragging')">${x.l}</div>`).join('')}
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div>
+      <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:var(--earth);margin-bottom:6px">🏔️ RELIEVE CONTINENTAL</p>
+      <div class="dz" data-rt="cont" id="dz-cont" style="min-height:100px;border-color:#7a5c2040"
+        ondragover="onDO(event)" ondragleave="onDL(event)" ondrop="dropRel(event)">
+        <span class="dz-ph">Soltá aquí</span></div>
+    </div>
+    <div>
+      <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:var(--ocean);margin-bottom:6px">🌊 RELIEVE SUBMARINO</p>
+      <div class="dz" data-rt="sub" id="dz-sub" style="min-height:100px;border-color:#1f5f7a40"
+        ondragover="onDO(event)" ondragleave="onDL(event)" ondrop="dropRel(event)">
+        <span class="dz-ph">Soltá aquí</span></div>
+    </div>
+  </div>
+  <button class="btn btn-gold" style="margin-top:14px" onclick="checkRel()">Verificar</button>
+  <div class="fb" id="fb-rel"></div>
+  <div class="cap hidden" id="cap-rel">
+    <b>Continental:</b> Montaña · Llanura · Meseta · Valle · Costa |
+    <b>Submarino:</b> Plataforma continental · Talud · Llanura abisal · Fosa marina · Dorsal oceánica.
+    <br>La Fosa de las Marianas tiene casi <b>11.000 m</b> de profundidad — más que la altura del Everest.
+  </div>`;
+};
+function dropRel(ev){
+  ev.preventDefault();
+  const v=ev.dataTransfer.getData('text/plain');
+  const t=ev.currentTarget;t.classList.remove('over');
+  const item=REL_ITEMS.find(x=>x.id===v);if(!item)return;
+  t.querySelectorAll('.dz-ph').forEach(p=>p.remove());
+  const c=document.createElement('div');
+  c.className='di';c.style.cssText='margin:3px;cursor:default';
+  c.dataset.v=v;c.dataset.t=item.t;c.textContent=item.l;
+  t.appendChild(c);
+  document.querySelector('#rel-src .di[data-v="'+v+'"]')?.remove();
+}
+function checkRel(){
+  let wrong=0;
+  ['cont','sub'].forEach(rt=>{
+    document.getElementById('dz-'+rt).querySelectorAll('.di').forEach(chip=>{
+      if(chip.dataset.t!==rt){wrong++;chip.style.border='2px solid var(--bad)';}
+      else chip.style.border='2px solid var(--ok)';
+    });
+  });
+  if(document.querySelectorAll('#rel-src .di').length>0){showFB('fb-rel','Clasificá todos los elementos primero.',false);return;}
+  if(wrong===0){showFB('fb-rel','✅ ¡Excelente! Todas las formas están en la categoría correcta.',true);showCap('cap-rel');solved('g_relieve',35);}
+  else showFB('fb-rel','❌ '+wrong+' forma(s) en categoría incorrecta (marcadas en rojo).',false);
+}
+
+/* ─── G9: Relieve submarino quiz ─── */
+MG.g_relieve_q=function(el){
+  el.innerHTML=`
+  <h3 class="mg-title">🌊 Desafío 9 · El relieve submarino</h3>
+  <p class="mg-sub">El fondo del océano tiene su propio relieve, tan imponente como el continental.</p>
+  <div id="rsq-q"></div>`;
+  mkQuiz('rsq-q','g_relieve_q',[
+    {q:'¿Qué forma del relieve submarino es la más profunda del océano?',o:['Dorsal oceánica','Plataforma continental','Fosa marina'],c:2,x:'Las fosas marinas son las zonas más profundas. La Fosa de las Marianas llega a casi 11.000 metros de profundidad.'},
+    {q:'¿Qué es la plataforma continental?',o:['Una montaña submarina','La extensión del continente bajo el agua, poco profunda','El fondo plano y profundo del océano'],c:1,x:'La plataforma continental es la parte del continente que está bajo el agua. Es poco profunda y rica en vida marina (pesca).'},
+    {q:'¿Dónde se forma nueva corteza oceánica?',o:['En las fosas marinas','En las llanuras abisales','En las dorsales oceánicas'],c:2,x:'Las dorsales oceánicas son grandes cordilleras submarinas donde las placas se separan y sube magma, creando nueva corteza.'},
+  ],20);
+};
+
+/* ─── G10: Clasificar aguas ─── */
+const AGUA_ITEMS=[
+  {id:'par',l:'🏞️ Río Paraná',t:'cont'},{id:'atl',l:'🌊 Océano Atlántico',t:'mar'},
+  {id:'nah',l:'💧 Lago Nahuel Huapi',t:'cont'},{id:'pac',l:'🌊 Océano Pacífico',t:'mar'},
+  {id:'per',l:'🧊 Glaciar Perito Moreno',t:'cont'},{id:'gua',l:'💦 Acuífero Guaraní',t:'cont'},
+  {id:'med',l:'🌊 Mar Mediterráneo',t:'mar'},{id:'ind',l:'🌊 Océano Índico',t:'mar'},
+];
+MG.g_aguas=function(el){
+  el.innerHTML=`
+  <h3 class="mg-title">💧 Desafío 10 · Aguas marinas y continentales</h3>
+  <p class="mg-sub">El 97% del agua es salada (océanos). Solo el 3% es dulce (ríos, lagos, glaciares).</p>
+  <div class="mg-inst"><b>Instrucción:</b> Clasificá cada cuerpo de agua según su tipo.</div>
+  <div style="display:flex;flex-wrap:wrap;gap:7px;padding:12px;background:var(--navy);border-radius:8px;margin-bottom:14px" id="ag-src">
+    ${AGUA_ITEMS.map(x=>`<div class="di" draggable="true" data-v="${x.id}" data-t="${x.t}" ondragstart="onDS(event)" ondragend="this.classList.remove('dragging')">${x.l}</div>`).join('')}
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div>
+      <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#1a5a8a;margin-bottom:6px">🌊 AGUAS MARINAS (saladas)</p>
+      <div class="dz" data-at="mar" id="dz-agua-mar" style="min-height:90px"
+        ondragover="onDO(event)" ondragleave="onDL(event)" ondrop="dropAgua(event)">
+        <span class="dz-ph">Soltá aquí</span></div>
+    </div>
+    <div>
+      <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:var(--teal);margin-bottom:6px">🏞️ AGUAS CONTINENTALES (dulces)</p>
+      <div class="dz" data-at="cont" id="dz-agua-cont" style="min-height:90px"
+        ondragover="onDO(event)" ondragleave="onDL(event)" ondrop="dropAgua(event)">
+        <span class="dz-ph">Soltá aquí</span></div>
+    </div>
+  </div>
+  <button class="btn btn-gold" style="margin-top:14px" onclick="checkAgua()">Verificar</button>
+  <div class="fb" id="fb-ag"></div>
+  <div class="cap hidden" id="cap-ag">
+    <b>Aguas marinas</b> (saladas, 97%): océanos y mares — no aptas para beber sin tratamiento.<br>
+    <b>Aguas continentales</b> (dulces, 3%): ríos, lagos, glaciares, agua subterránea.
+    La mayor parte del agua dulce está <b>congelada en glaciares</b>; por eso el agua potable es un recurso valioso.
+  </div>`;
+};
+function dropAgua(ev){
+  ev.preventDefault();
+  const v=ev.dataTransfer.getData('text/plain');
+  const t=ev.currentTarget;t.classList.remove('over');
+  const item=AGUA_ITEMS.find(x=>x.id===v);if(!item)return;
+  t.querySelectorAll('.dz-ph').forEach(p=>p.remove());
+  const c=document.createElement('div');
+  c.className='di';c.style.cssText='margin:3px;cursor:default';
+  c.dataset.v=v;c.dataset.t=item.t;c.textContent=item.l;
+  t.appendChild(c);
+  document.querySelector('#ag-src .di[data-v="'+v+'"]')?.remove();
+}
+function checkAgua(){
+  let wrong=0;
+  ['mar','cont'].forEach(at=>{
+    document.getElementById('dz-agua-'+at).querySelectorAll('.di').forEach(chip=>{
+      if(chip.dataset.t!==at){wrong++;chip.style.border='2px solid var(--bad)';}
+      else chip.style.border='2px solid var(--ok)';
+    });
+  });
+  if(document.querySelectorAll('#ag-src .di').length>0){showFB('fb-ag','Clasificá todos los cuerpos de agua primero.',false);return;}
+  if(wrong===0){showFB('fb-ag','✅ ¡Excelente! Clasificaste correctamente todas las aguas.',true);showCap('cap-ag');solved('g_aguas',35);}
+  else showFB('fb-ag','❌ '+wrong+' elemento(s) en categoría incorrecta.',false);
+}
+
+/* ─── G11: Ciclo del agua ─── */
+const CICLO=[
+  {id:'ev',icon:'☀️',l:'Evaporación',x:'El Sol calienta el agua y se convierte en vapor de agua'},
+  {id:'co',icon:'☁️',l:'Condensación',x:'El vapor sube, se enfría y forma las nubes'},
+  {id:'pr',icon:'🌧️',l:'Precipitación',x:'El agua cae desde las nubes como lluvia, nieve o granizo'},
+  {id:'es',icon:'🏞️',l:'Escorrentía',x:'El agua escurre por el suelo hacia ríos, lagos y el mar'},
+  {id:'fi',icon:'💧',l:'Filtración',x:'Parte del agua se filtra al suelo y forma aguas subterráneas'},
+];
+const CICLO_OK=['ev','co','pr','es','fi'];
+MG.g_ciclo=function(el){
+  el.innerHTML=`
+  <h3 class="mg-title">🌧️ Desafío 11 · El ciclo del agua</h3>
+  <p class="mg-sub">El agua del planeta se mueve en un ciclo permanente — siempre es la misma agua.</p>
+  <div class="mg-inst"><b>Instrucción:</b> Hacé clic en los pasos del ciclo en el orden correcto, comenzando con la <b>Evaporación</b>.</div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0" id="cic-btns">
+    ${[...CICLO].sort(()=>Math.random()-.5).map(s=>`
+    <button class="btn btn-navy" style="flex:1;min-width:130px;padding:16px 10px;font-size:13px;text-align:center;line-height:1.4"
+      data-cid="${s.id}" onclick="pickCiclo(this,'${s.id}')">
+      <span style="font-size:22px;display:block;margin-bottom:4px">${s.icon}</span>${s.l}
+    </button>`).join('')}
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;min-height:48px;padding:10px;
+    border:2px dashed rgba(201,150,46,.35);border-radius:8px;align-items:center;margin-bottom:12px" id="cic-order">
+    <span style="color:#9fb6c6;font-family:Arial,sans-serif;font-size:12px">Orden elegido:</span>
+  </div>
+  <button class="btn btn-gold" onclick="checkCiclo()">Verificar ciclo</button>
+  <div class="fb" id="fb-cic"></div>
+  <div class="cap hidden" id="cap-cic">
+    <b>El ciclo del agua:</b>
+    ☀️ Evaporación → ☁️ Condensación → 🌧️ Precipitación → 🏞️ Escorrentía → 💧 Filtración → y vuelve a empezar.
+    <br>El agua que tomás hoy puede haber sido lluvia, glaciar u océano hace miles de años. ¡Es siempre la misma agua!
+  </div>`;
+  el._cicPicked=[];
+};
+function pickCiclo(btn,id){
+  const mg=btn.closest('.mg');
+  if(!mg._cicPicked)mg._cicPicked=[];
+  if(mg._cicPicked.includes(id))return;
+  mg._cicPicked.push(id);
+  btn.disabled=true;btn.style.opacity='.45';
+  const step=CICLO.find(x=>x.id===id);
+  const chip=document.createElement('span');
+  chip.className='di';chip.style.cssText='margin:0;cursor:default;font-size:12px';
+  chip.textContent=mg._cicPicked.length+'. '+step.icon+' '+step.l;
+  document.getElementById('cic-order').appendChild(chip);
+  window._cicMG=mg;
+}
+function checkCiclo(){
+  const mg=window._cicMG||document.querySelector('[id="mg-g_ciclo"]');
+  const picked=mg?mg._cicPicked:[];
+  if(picked.length<5){showFB('fb-cic','Elegí los 5 pasos primero.',false);return;}
+  if(picked.every((v,i)=>v===CICLO_OK[i])){
+    showFB('fb-cic','✅ ¡Perfecto! Reconstruiste el ciclo del agua correctamente.',true);
+    showCap('cap-cic');solved('g_ciclo',40);
+  } else {
+    showFB('fb-cic','❌ El orden no es correcto. Pista: todo empieza cuando el Sol calienta el agua.',false);
+    mg._cicPicked=[];
+    document.querySelectorAll('#cic-btns button').forEach(b=>{b.disabled=false;b.style.opacity='1';});
+    document.getElementById('cic-order').innerHTML=
+      '<span style="color:#9fb6c6;font-family:Arial,sans-serif;font-size:12px">Orden elegido:</span>';
+  }
+}
+
+
+/* ─── EXTRA: Preguntas extra sobre las esferas (Zona 2) ─── */
+MG.g_ambiente_q2=function(el){
+  el.innerHTML=`
+  <h3 class="mg-title">&#127758; Desaf&#237;o 3 &middot; Profundizando las esferas</h3>
+  <p class="mg-sub">Comprob&#225; que entend&#233;s bien las cuatro esferas del planeta.</p>
+  <div id="aq2-q"></div>`;
+  mkQuiz('aq2-q','g_ambiente_q2',[
+    {q:'&#191;Cu&#225;l es la funci&#243;n principal de la atm&#243;sfera para los seres vivos?',
+     o:['Almacenar agua dulce','Filtrar los rayos peligrosos del Sol y proveer ox&#237;geno','Sostener las monta&#241;as'],
+     c:1,x:'La atm&#243;sfera filtra los rayos UV, regula la temperatura y aporta el ox&#237;geno que respiramos. Sin ella, la vida no ser&#237;a posible.'},
+    {q:'&#191;Qu&#233; esfera incluye los glaciares y las aguas subterr&#225;neas?',
+     o:['Litosfera','Atm&#243;sfera','Hidrosfera'],
+     c:2,x:'La hidrosfera incluye TODA el agua del planeta: oc&#233;anos, r&#237;os, lagos, glaciares y aguas subterr&#225;neas.'},
+    {q:'Un suelo f&#233;rtil, una roca sedimentaria y una monta&#241;a pertenecen a...',
+     o:['La biosfera','La litosfera','La hidrosfera'],
+     c:1,x:'La litosfera (del griego "lithos" = piedra) es la capa s&#243;lida del planeta: rocas, suelo, monta&#241;as y toda la corteza terrestre.'},
+  ],20);
+};
+
+/* ─── EXTRA: Volcanes y Sismos (Zona 3) ─── */
+MG.g_sismos_q=function(el){
+  el.innerHTML=`
+  <h3 class="mg-title">&#9889; Desaf&#237;o 3 &middot; Volcanes y Sismos</h3>
+  <p class="mg-sub">Los volcanes y los terremotos son consecuencias del movimiento de las placas tect&#243;nicas.</p>
+  <div id="siq-q"></div>`;
+  mkQuiz('siq-q','g_sismos_q',[
+    {q:'&#191;C&#243;mo se llama el punto en la superficie directamente sobre el origen de un terremoto?',
+     o:['Hipocentro','Epicentro','Magnitud'],
+     c:1,x:'El epicentro es el punto en la superficie terrestre ubicado sobre el hipocentro (foco). Es donde el terremoto se siente con m&#225;s fuerza.'},
+    {q:'&#191;Qu&#233; escala se usa para medir la energ&#237;a liberada por un terremoto?',
+     o:['Escala Celsius','Escala de Richter (Mw)','Escala Beaufort'],
+     c:1,x:'La escala de Richter (Mw) mide la energ&#237;a liberada. Cada punto en la escala equivale a 32 veces m&#225;s energ&#237;a.'},
+    {q:'&#191;Qu&#233; es el magma cuando llega a la superficie terrestre?',
+     o:['Se convierte en agua','Se llama lava','Forma glaciares'],
+     c:1,x:'El magma es roca fundida dentro de la Tierra. Cuando sale al exterior a trav&#233;s de un volc&#225;n, se llama lava.'},
+  ],20);
+};
+
+/* ─── EXTRA: Relieve de Argentina (Zona 4) ─── */
+MG.g_relieve_arg=function(el){
+  el.innerHTML=`
+  <h3 class="mg-title">&#127758; Desaf&#237;o 3 &middot; El relieve de Argentina</h3>
+  <p class="mg-sub">Argentina tiene una gran variedad de relieves: desde las altas monta&#241;as del oeste hasta las llanuras del este.</p>
+  <div id="rar-q"></div>`;
+  mkQuiz('rar-q','g_relieve_arg',[
+    {q:'&#191;D&#243;nde se ubica la Cordillera de los Andes en Argentina?',
+     o:['Al este, bordeando el Atl&#225;ntico','Al oeste, frontera con Chile','Al norte, l&#237;mite con Bolivia'],
+     c:1,x:'La Cordillera de los Andes recorre todo el oeste de Argentina formando la frontera con Chile. El Aconcagua (6.961 m) es su punto m&#225;s alto.'},
+    {q:'&#191;Qu&#233; tipo de relieve predomina en la regi&#243;n pampeana?',
+     o:['Meseta','Llanura','Cordillera'],
+     c:1,x:'La Pampa es una de las llanuras m&#225;s extensas y f&#233;rtiles del mundo. Su suelo es ideal para la agricultura y la ganader&#237;a.'},
+    {q:'&#191;Cu&#225;l es el punto m&#225;s bajo de Am&#233;rica del Sur, ubicado en Argentina?',
+     o:['Valle de la Luna','Laguna del Carb&#243;n (Santa Cruz)','Salinas Grandes'],
+     c:1,x:'La Laguna del Carb&#243;n en Santa Cruz, con -105 m sobre el nivel del mar, es el punto m&#225;s bajo de Am&#233;rica del Sur y del hemisferio occidental.'},
+  ],20);
+};
+
+/* ─── EXTRA: Aguas de Argentina (Zona 5) ─── */
+MG.g_aguas_arg=function(el){
+  el.innerHTML=`
+  <h3 class="mg-title">&#127758; Desaf&#237;o 3 &middot; Las aguas de Argentina</h3>
+  <p class="mg-sub">Argentina cuenta con importantes recursos h&#237;dricos: r&#237;os, lagos, glaciares y acu&#237;feros.</p>
+  <div id="aaq-q"></div>`;
+  mkQuiz('aaq-q','g_aguas_arg',[
+    {q:'&#191;Cu&#225;l es el r&#237;o m&#225;s largo y caudaloso de Argentina?',
+     o:['R&#237;o Colorado','R&#237;o Uruguay','R&#237;o Paran&#225;'],
+     c:2,x:'El R&#237;o Paran&#225; tiene m&#225;s de 4.800 km de longitud. Es el segundo m&#225;s largo de Sudam&#233;rica y desemboca formando el R&#237;o de la Plata.'},
+    {q:'&#191;Qu&#233; porcentaje del agua del planeta es dulce?',
+     o:['50%','Aproximadamente 3%','97%'],
+     c:1,x:'Solo el 3% del agua es dulce. Y de ese 3%, la mayor parte est&#225; congelada en glaciares o en aguas subterr&#225;neas, por eso es tan valiosa.'},
+    {q:'&#191;Qu&#233; es el Acu&#237;fero Guaran&#237;?',
+     o:['Un r&#237;o subterr&#225;neo de Argentina','Una de las mayores reservas de agua dulce subterr&#225;nea del mundo','Un glaciar patag&#243;nico'],
+     c:1,x:'El Acu&#237;fero Guaran&#237; es uno de los reservorios de agua dulce subterr&#225;nea m&#225;s grandes del planeta. Lo comparten Argentina, Brasil, Paraguay y Uruguay.'},
+  ],20);
+};
+
+/* ======================================================
+   INIT
+   ====================================================== */
+initTitle();
+</script>
+</body>
+</html>

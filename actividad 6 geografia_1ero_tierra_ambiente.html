@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Tierra, sus movimientos y el ambiente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cabin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#16334f;--navy-deep:#0e2438;--teal:#2c6e7f;--gold:#c9962e;--gold-light:#e3c067;
+  --parchment:#f6ecd6;--parchment-dark:#ece0c4;--paper:#fbf4e3;
+  --ink:#3a2c1a;--ink-soft:#5b4a33;--crimson:#a6392c;--green:#3e7d4f;
+  --sky:#5a8bb0;--earth-brown:#7a5c20;--ocean:#1f5f7a;--sea:#cfe0e2;--shadow:rgba(20,40,60,.18);}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:'EB Garamond',Georgia,serif;font-size:19px;line-height:1.72;color:var(--ink);
+  background:linear-gradient(rgba(14,36,56,.92),rgba(14,36,56,.92)),
+    repeating-linear-gradient(45deg,#13314c 0 22px,#142f47 22px 44px);}
+#progress-bar{position:fixed;top:0;left:0;height:5px;width:0%;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  z-index:2000;transition:width .1s linear;box-shadow:0 0 8px rgba(227,192,103,.7);}
+nav.topnav{position:sticky;top:0;z-index:1500;background:rgba(14,36,56,.96);
+  border-bottom:2px solid var(--gold);display:flex;flex-wrap:wrap;gap:2px 14px;
+  padding:9px 18px;font-family:'Cabin',sans-serif;font-size:14px;backdrop-filter:blur(4px);}
+nav.topnav .brand{color:var(--gold-light);font-weight:700;letter-spacing:.5px;margin-right:auto;}
+nav.topnav a{color:#dfe7ec;text-decoration:none;padding:3px 7px;border-radius:5px;transition:.18s;}
+nav.topnav a:hover{background:var(--teal);color:#fff;}
+.sheet{max-width:1000px;margin:26px auto 60px;background:var(--paper);
+  background-image:radial-gradient(circle at 12% 8%,rgba(201,150,46,.07) 0,transparent 32%),
+    radial-gradient(circle at 88% 92%,rgba(31,95,122,.07) 0,transparent 32%);
+  box-shadow:0 18px 50px rgba(0,0,0,.45);border:1px solid #d8c79c;border-radius:4px;overflow:hidden;}
+.pad{padding:30px 56px 46px;}
+@media(max-width:680px){.pad{padding:24px 22px 36px;}}
+header.hero{position:relative;background:linear-gradient(160deg,var(--navy) 0%,var(--navy-deep) 70%,#0a1c2c 100%);
+  color:var(--parchment);padding:46px 56px 54px;overflow:hidden;border-bottom:4px solid var(--gold);}
+header.hero .icon-bg{position:absolute;right:-40px;top:50%;transform:translateY(-50%);
+  width:340px;height:340px;opacity:.16;}
+header.hero .eyebrow{font-family:'Cabin',sans-serif;letter-spacing:3px;text-transform:uppercase;
+  font-size:13px;color:var(--gold-light);margin:0 0 10px;}
+header.hero h1{font-family:'Cinzel',serif;font-weight:700;font-size:38px;line-height:1.16;margin:0 0 8px;
+  color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.4);position:relative;z-index:2;}
+header.hero h1 .sub{display:block;font-size:21px;color:var(--gold-light);font-weight:500;margin-top:6px;}
+header.hero p.lead{position:relative;z-index:2;max-width:660px;font-size:18.5px;color:#e7ddc4;margin:14px 0 0;}
+header.hero .meta{position:relative;z-index:2;margin-top:20px;font-family:'Cabin',sans-serif;font-size:13px;
+  color:#9fb6c6;display:flex;gap:18px;flex-wrap:wrap;}
+header.hero .meta span{border-left:2px solid var(--gold);padding-left:8px;}
+header.hero .credit{position:relative;z-index:2;margin-top:18px;display:inline-block;
+  font-family:'Cabin',sans-serif;font-size:13.5px;color:#e7ddc4;
+  background:rgba(0,0,0,.22);border:1px solid var(--gold);
+  border-radius:8px;padding:8px 14px;line-height:1.5;}
+header.hero .credit b{color:var(--gold-light);}
+@media(max-width:680px){header.hero{padding:32px 22px 38px;}header.hero h1{font-size:27px;}
+  header.hero h1 .sub{font-size:17px;}header.hero .icon-bg{width:210px;opacity:.12;}}
+.howto{background:var(--navy);color:var(--parchment);font-family:'Cabin',sans-serif;font-size:14.5px;
+  padding:14px 56px;display:flex;gap:22px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #d8c79c;}
+.howto b{color:var(--gold-light);}
+.howto .chip{background:rgba(255,255,255,.08);padding:4px 10px;border-radius:20px;border:1px solid rgba(227,192,103,.4);}
+@media(max-width:680px){.howto{padding:14px 22px;}}
+h2.section{font-family:'Cinzel',serif;font-size:25px;color:var(--navy);
+  margin:48px 0 4px;padding-bottom:8px;border-bottom:3px double var(--gold);
+  display:flex;align-items:baseline;gap:14px;scroll-margin-top:70px;}
+h2.section .num{font-family:'Cinzel',serif;background:var(--navy);color:var(--gold-light);
+  font-size:17px;width:38px;height:38px;min-width:38px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;box-shadow:0 3px 8px var(--shadow);}
+h3.sub{font-family:'Cabin',sans-serif;font-weight:700;font-size:20px;color:var(--teal);margin:30px 0 6px;}
+p{margin:12px 0;}
+.first-section p:first-of-type::first-letter{font-family:'Cinzel',serif;font-size:62px;line-height:.8;float:left;
+  color:var(--crimson);margin:6px 10px 0 0;}
+ul.bullets{margin:12px 0 12px 4px;padding-left:24px;}
+ul.bullets li{margin:7px 0;}
+ul.bullets li::marker{color:var(--gold);font-size:1.1em;}
+strong{color:var(--navy-deep);}
+em.kw{font-style:normal;font-weight:600;color:var(--crimson);}
+.term{border-bottom:2px dotted var(--teal);cursor:help;color:var(--teal);font-weight:600;}
+.term:hover{background:rgba(44,110,127,.12);}
+#glosspop{position:fixed;z-index:3000;max-width:300px;background:var(--navy-deep);color:var(--parchment);
+  border:2px solid var(--gold);border-radius:8px;padding:12px 14px;font-family:'Cabin',sans-serif;
+  font-size:14.5px;line-height:1.55;box-shadow:0 10px 30px rgba(0,0,0,.5);display:none;}
+#glosspop b{color:var(--gold-light);display:block;margin-bottom:3px;font-size:15px;}
+#glosspop .close{float:right;cursor:pointer;color:#9fb6c6;font-weight:700;margin-left:8px;}
+.infobox{position:relative;margin:26px 0;background:linear-gradient(180deg,#fff8e7,#f3e6c5);
+  border:1.5px solid var(--gold);border-radius:10px;padding:20px 22px 18px;box-shadow:0 6px 18px var(--shadow);}
+.infobox::before{content:"CUADRO INFORMATIVO";position:absolute;top:-13px;left:20px;
+  background:var(--navy);color:var(--gold-light);font-family:'Cabin',sans-serif;
+  font-size:11px;letter-spacing:1.5px;padding:3px 12px;border-radius:14px;}
+.infobox h4{font-family:'Cinzel',serif;font-size:19px;color:var(--navy);margin:6px 0 8px;}
+.infobox .ib-icon{font-size:30px;float:right;margin:-4px 0 6px 12px;}
+.dato{background:var(--navy);color:var(--parchment);border-radius:10px;padding:16px 18px;
+  border-left:5px solid var(--gold);box-shadow:0 6px 16px var(--shadow);
+  font-family:'Cabin',sans-serif;font-size:15px;line-height:1.55;margin:18px 0;}
+.dato .tag{display:inline-block;font-size:11px;letter-spacing:1.5px;color:var(--navy-deep);
+  background:var(--gold-light);padding:2px 9px;border-radius:10px;margin-bottom:8px;font-weight:700;}
+.dato b{color:var(--gold-light);}
+.pensar{background:#eef4ee;border:1.5px dashed var(--green);border-radius:10px;
+  padding:16px 20px 16px 54px;margin:24px 0;position:relative;}
+.pensar::before{content:"?";position:absolute;left:14px;top:14px;width:28px;height:28px;
+  background:var(--green);color:#fff;font-family:'Cinzel',serif;font-weight:700;font-size:18px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.pensar .lbl{font-family:'Cabin',sans-serif;font-weight:700;color:var(--green);font-size:13px;letter-spacing:1px;text-transform:uppercase;}
+.pensar p{margin:4px 0 0;}
+figure.media{margin:24px 0;background:#fff;border:1px solid #d8c79c;
+  border-radius:8px;overflow:hidden;box-shadow:0 6px 18px var(--shadow);}
+figure.media.float-r{float:right;width:300px;margin:6px 0 18px 26px;}
+figure.media.float-l{float:left;width:300px;margin:6px 26px 18px 0;}
+figure.media img{display:block;width:100%;height:auto;background:var(--parchment-dark);}
+figure.media figcaption{font-family:'Cabin',sans-serif;font-size:13px;color:var(--ink-soft);
+  padding:9px 14px;background:var(--parchment);border-top:1px solid #e0d2af;}
+figure.media figcaption b{color:var(--navy);}
+.imgfallback{width:100%;min-height:170px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  background:repeating-linear-gradient(45deg,#e9dcba 0 14px,#e3d4ad 14px 28px);
+  color:var(--ink-soft);font-family:'Cabin',sans-serif;font-size:13px;padding:18px;}
+.imgfallback .fi{font-size:34px;margin-bottom:6px;}
+@media(max-width:680px){figure.media.float-r,figure.media.float-l{float:none;width:100%;margin:20px 0;}}
+.mapblock{margin:26px 0;border:1px solid #d8c79c;border-radius:10px;
+  background:var(--paper);box-shadow:0 6px 18px var(--shadow);overflow:hidden;}
+.mapblock .maptitle{background:var(--navy);color:var(--parchment);
+  font-family:'Cabin',sans-serif;font-size:14px;font-weight:600;
+  padding:9px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+.mapblock svg{display:block;width:100%;height:auto;}
+.maplegend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px 16px;
+  font-family:'Cabin',sans-serif;font-size:13.5px;background:var(--parchment);border-top:1px solid #e0d2af;}
+.maplegend .lg{display:flex;align-items:center;gap:7px;padding:3px 7px;border-radius:6px;}
+.maplegend .swatch{width:20px;height:14px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.2);}
+.tablewrap{overflow-x:auto;margin:24px 0;border-radius:10px;box-shadow:0 6px 18px var(--shadow);}
+table.comp{width:100%;border-collapse:collapse;background:#fff;
+  font-family:'Cabin',sans-serif;font-size:14px;min-width:560px;}
+table.comp caption{caption-side:top;background:var(--navy);color:var(--parchment);
+  font-weight:600;padding:9px 14px;font-size:14px;text-align:left;}
+table.comp th,table.comp td{border:1px solid #e0d2af;padding:9px 11px;vertical-align:top;}
+table.comp thead th{background:var(--teal);color:#fff;font-size:14.5px;}
+table.comp tbody th{background:var(--parchment-dark);color:var(--navy);text-align:left;width:130px;}
+table.comp tbody tr:nth-child(even) td{background:#fdf8ec;}
+table.comp td b{color:var(--crimson);}
+.quiz{background:var(--navy);color:var(--parchment);border-radius:12px;
+  padding:24px 26px;margin:30px 0 10px;box-shadow:0 8px 22px var(--shadow);}
+.quiz h3{font-family:'Cinzel',serif;color:var(--gold-light);margin:0 0 4px;font-size:22px;}
+.quiz .qsub{font-family:'Cabin',sans-serif;font-size:14px;color:#9fb6c6;margin-bottom:14px;}
+.qitem{margin:18px 0;}
+.qitem .qtext{font-family:'Cabin',sans-serif;font-weight:600;font-size:16px;margin-bottom:8px;}
+.qopts{display:flex;flex-direction:column;gap:7px;}
+.qopts button{text-align:left;font-family:'Cabin',sans-serif;font-size:15px;
+  background:rgba(255,255,255,.07);color:var(--parchment);
+  border:1.5px solid rgba(227,192,103,.35);border-radius:7px;
+  padding:9px 13px;cursor:pointer;transition:.15s;}
+.qopts button:hover{background:rgba(255,255,255,.16);}
+.qopts button.correct{background:var(--green);border-color:#bfe6c8;color:#fff;}
+.qopts button.wrong{background:var(--crimson);border-color:#e8b3ac;color:#fff;}
+.qfeedback{font-family:'Cabin',sans-serif;font-size:14px;margin-top:8px;
+  padding:8px 12px;border-radius:6px;background:rgba(227,192,103,.14);
+  border-left:3px solid var(--gold);display:none;}
+.qfeedback.show{display:block;}
+#qscore{font-family:'Cabin',sans-serif;font-weight:700;color:var(--gold-light);margin-top:14px;font-size:15px;}
+.bridgebox{background:linear-gradient(160deg,var(--teal),var(--navy));
+  color:var(--parchment);border-radius:12px;padding:22px 26px;margin:26px 0;
+  box-shadow:0 8px 22px var(--shadow);border:1px solid var(--gold);}
+.bridgebox h4{font-family:'Cinzel',serif;color:var(--gold-light);margin:0 0 6px;font-size:20px;}
+.bridgebox p{margin:8px 0;}
+.actividad{position:relative;margin:34px 0 14px;
+  background:repeating-linear-gradient(transparent 0 30px,#e6efe9 30px 31px);
+  background-color:#f4faf5;border:2px solid var(--green);border-radius:12px;
+  padding:30px 28px 26px;box-shadow:0 8px 22px var(--shadow);}
+.actividad::before{content:"📓 ACTIVIDAD PARA LA CARPETA";position:absolute;top:-15px;left:24px;
+  background:var(--green);color:#fff;font-family:'Cabin',sans-serif;
+  font-size:12px;letter-spacing:1.5px;padding:5px 14px;border-radius:14px;font-weight:700;}
+.actividad h3{font-family:'Cinzel',serif;font-size:22px;color:var(--green);margin:6px 0 6px;}
+.actividad .actsub{font-family:'Cabin',sans-serif;font-size:14.5px;color:var(--ink-soft);margin:0 0 16px;}
+.actividad ol.acts{counter-reset:item;list-style:none;padding-left:0;margin:0;}
+.actividad ol.acts > li{counter-increment:item;padding:14px 14px 14px 56px;position:relative;
+  background:rgba(255,255,255,.55);border-radius:8px;margin-bottom:12px;
+  font-family:'Cabin',sans-serif;font-size:16px;line-height:1.6;}
+.actividad ol.acts > li::before{content:counter(item);position:absolute;left:14px;top:14px;
+  width:28px;height:28px;background:var(--green);color:#fff;font-weight:700;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;}
+.actividad ol.acts > li b{color:var(--navy-deep);}
+.actividad ol.acts > li em{font-style:italic;color:var(--ink-soft);}
+.actividad .mini-table{margin:8px 0 0;border-collapse:collapse;width:100%;font-size:14px;}
+.actividad .mini-table th,.actividad .mini-table td{border:1px solid #b8d4bd;padding:6px 8px;text-align:left;vertical-align:top;}
+.actividad .mini-table th{background:rgba(62,125,79,.18);color:var(--navy-deep);font-weight:700;}
+.actividad .reveal{margin-top:14px;}
+.actividad .reveal summary{cursor:pointer;font-family:'Cabin',sans-serif;font-weight:700;
+  color:var(--green);background:rgba(62,125,79,.12);padding:10px 14px;border-radius:8px;
+  border-left:3px solid var(--green);font-size:15px;list-style:none;}
+.actividad .reveal summary::before{content:"🔒 ";margin-right:4px;}
+.actividad .reveal[open] summary::before{content:"🔓 ";}
+.actividad .reveal .revbody{background:#fff;border:1px solid var(--green);
+  border-radius:8px;padding:12px 16px;margin-top:8px;font-family:'Cabin',sans-serif;font-size:14.5px;}
+.actividad .reveal .revbody b{color:var(--green);}
+.actividad .reveal .revbody ol{margin:6px 0 0 22px;padding:0;}
+.actividad .reveal .revbody ol li{margin:4px 0;}
+.keyword-strip{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;}
+.keyword-strip span{font-family:'Cabin',sans-serif;font-size:13px;background:var(--parchment-dark);
+  border:1px solid var(--gold);color:var(--ink-soft);padding:4px 11px;border-radius:14px;}
+hr.fancy{border:none;height:24px;margin:34px 0 0;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='24'><path d='M0 12 H40 M80 12 H120' stroke='%23c9962e' stroke-width='2'/><circle cx='60' cy='12' r='7' fill='%231f5f7a' stroke='%2316334f' stroke-width='1.5'/><circle cx='60' cy='12' r='3' fill='%23c9962e'/></svg>") center/120px 24px no-repeat;}
+footer.colophon{background:var(--navy-deep);color:#9fb6c6;
+  font-family:'Cabin',sans-serif;font-size:12.5px;padding:22px 56px;line-height:1.7;}
+footer.colophon b{color:var(--gold-light);}
+.clear{clear:both;}
+@media print{
+  body{background:#fff;}
+  nav.topnav,#progress-bar,.howto{display:none;}
+  .sheet{box-shadow:none;margin:0;max-width:none;border:none;}
+  .dato,.quiz,.bridgebox,.actividad{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  h2.section{break-after:avoid;}
+  figure.media,.infobox,.quiz,.mapblock,.actividad{break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<div id="progress-bar"></div>
+
+<nav class="topnav">
+  <span class="brand">🌍 La Tierra y el ambiente</span>
+  <a href="#s1">1. Intro</a>
+  <a href="#s2">2. Movimientos</a>
+  <a href="#s3">3. Ambiente</a>
+  <a href="#s4">4. Corteza</a>
+  <a href="#s5">5. Relieve</a>
+  <a href="#s6">6. Aguas</a>
+  <a href="#s7">7. Cierre</a>
+  <a href="#actividad">📓 Actividad</a>
+  <a href="#quiz">★ Quiz</a>
+</nav>
+
+<div class="sheet">
+
+  <header class="hero">
+    <svg class="icon-bg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="68" fill="none" stroke="#e3c067" stroke-width="2.5"/>
+      <g stroke="#e3c067" stroke-width="1.5" fill="none">
+        <ellipse cx="100" cy="100" rx="68" ry="22"/>
+        <ellipse cx="100" cy="100" rx="68" ry="50" transform="rotate(25 100 100)"/>
+        <ellipse cx="100" cy="100" rx="68" ry="50" transform="rotate(-25 100 100)"/>
+      </g>
+      <g fill="#e3c067" fill-opacity=".5">
+        <path d="M70 90 Q85 85 100 92 L98 108 L85 110 L75 102 Z"/>
+        <path d="M115 100 Q140 95 150 110 L142 122 L120 122 Z"/>
+        <path d="M58 122 Q75 120 90 130 L80 140 L62 138 Z"/>
+      </g>
+      <polygon points="100,16 104,32 108,16" fill="#e3c067"/>
+      <polygon points="160,52 152,60 168,64" fill="#e3c067"/>
+    </svg>
+    <p class="eyebrow">Geografía · 1.º año · La Tierra y el ambiente</p>
+    <h1>La Tierra, sus movimientos y el ambiente
+      <span class="sub">Cómo se mueve nuestro planeta y cómo se organiza la naturaleza</span>
+    </h1>
+    <p class="lead">Vivimos sobre un planeta que <strong>nunca se queda quieto</strong>. La Tierra gira, viaja alrededor del Sol, su superficie cambia muy lentamente, su agua circula, su aire se mueve. Todo eso forma el ambiente en el que vivimos. En esta lectura vas a conocer los movimientos de la Tierra, sus capas, las formas de su superficie y sus aguas.</p>
+    <div class="meta">
+      <span>Lectura interactiva</span>
+      <span>Diagramas · cuadros · fotos</span>
+      <span>Con quiz y actividad final</span>
+    </div>
+    <div class="credit">Colegio N.º 9 &ldquo;Urquiza&rdquo; &nbsp;·&nbsp; Materia: <b>Geografía</b> &nbsp;·&nbsp; Profesor: <b>Nazareno Cruz Sosa</b></div>
+  </header>
+
+  <div class="howto">
+    <b>Cómo aprovechar esta lectura:</b>
+    <span class="chip">🖱️ Tocá las palabras <span style="border-bottom:2px dotted #e3c067;color:#e3c067">subrayadas</span> para ver su definición</span>
+    <span class="chip">📜 Mirá los diagramas con calma</span>
+    <span class="chip">★ Probá el quiz</span>
+    <span class="chip">📓 Hacé la actividad en tu carpeta</span>
+  </div>
+
+  <div class="pad">
+
+    <!-- ========= S1 ========= -->
+    <h2 class="section" id="s1"><span class="num">1</span> Introducción: la Tierra es un planeta vivo</h2>
+    <div class="first-section">
+    <p>La Tierra es uno de los <strong>ocho planetas</strong> del sistema solar. Lo que la hace especial —y lo que nos permite estar acá— es que tiene <strong>agua líquida, aire respirable y la temperatura justa</strong> para que exista la vida. Pero, además, es un planeta <strong>que nunca se queda quieto</strong>.</p>
+    </div>
+
+    <figure class="media float-r">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Blue%20Marble.jpg" alt="La Tierra vista desde el espacio (Blue Marble, Apolo 17)" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this,'La Tierra desde el espacio (Apolo 17, 1972)')">
+      <figcaption><b>"La canica azul"</b>, una de las fotografías más famosas de la Tierra. La tomó la tripulación del Apolo 17 en 1972.</figcaption>
+    </figure>
+
+    <p>La Tierra <strong>se mueve</strong> (gira sobre sí misma y viaja alrededor del Sol), su <strong>superficie cambia</strong> (lentísimamente, pero cambia: por eso hay terremotos y volcanes), su <strong>agua circula</strong> en un ciclo permanente, y su <strong>aire también</strong>. La Geografía estudia todo eso, y también cómo las personas vivimos en ese planeta dinámico.</p>
+
+    <p>En esta lectura vamos a ver:</p>
+    <ul class="bullets">
+      <li>Los <strong>movimientos</strong> principales de la Tierra y sus consecuencias.</li>
+      <li>Las cuatro grandes "capas" o componentes del <strong>ambiente</strong>: tierra, agua, aire y seres vivos.</li>
+      <li>De qué está hecha la <strong>corteza</strong> terrestre y cómo se mueve.</li>
+      <li>Las formas del <strong>relieve</strong> (montañas, llanuras, fosas marinas…).</li>
+      <li>Las <strong>aguas</strong> del planeta: marinas y continentales.</li>
+    </ul>
+
+    <div class="keyword-strip">
+      <span>La Tierra</span><span>Movimientos</span><span>Ambiente</span><span>Litosfera</span><span>Hidrosfera</span><span>Atmósfera</span><span>Biosfera</span><span>Relieve</span><span>Aguas</span>
+    </div>
+
+    <hr class="fancy">
+
+    <!-- ========= S2 ========= -->
+    <h2 class="section" id="s2"><span class="num">2</span> Los movimientos de la Tierra</h2>
+
+    <p>La Tierra hace, todo el tiempo, <strong>dos grandes movimientos</strong>. Ninguno lo notamos directamente porque viajamos con ella, pero las consecuencias las vivimos todos los días.</p>
+
+    <div class="mapblock">
+      <div class="maptitle"><span>🌐 Los dos movimientos principales</span><span>Rotación y traslación</span></div>
+      <svg viewBox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg" font-family="Cabin,sans-serif">
+        <rect width="1000" height="400" fill="#0e1c2c"/>
+        <!-- estrellas -->
+        <g fill="#e3c067" opacity=".5">
+          <circle cx="80" cy="40" r="1.5"/><circle cx="200" cy="80" r="1"/><circle cx="350" cy="50" r="1.5"/>
+          <circle cx="500" cy="30" r="1"/><circle cx="640" cy="70" r="1.5"/><circle cx="780" cy="40" r="1"/>
+          <circle cx="900" cy="80" r="1.5"/><circle cx="150" cy="320" r="1"/><circle cx="400" cy="350" r="1.5"/>
+          <circle cx="650" cy="340" r="1"/><circle cx="850" cy="320" r="1.5"/>
+        </g>
+        <!-- LADO IZQUIERDO: ROTACIÓN -->
+        <g>
+          <rect x="20" y="60" width="460" height="320" rx="14" fill="#15293d" stroke="#c9962e" stroke-width="2"/>
+          <text x="250" y="92" text-anchor="middle" font-size="20" font-weight="700" fill="#e3c067">ROTACIÓN</text>
+          <text x="250" y="112" text-anchor="middle" font-size="13" fill="#9fb6c6" font-style="italic">la Tierra gira sobre sí misma</text>
+          <!-- Tierra -->
+          <circle cx="250" cy="230" r="62" fill="#2c6e7f"/>
+          <g fill="#7d9d4a">
+            <path d="M210 210 Q240 200 270 220 L260 240 L220 235 Z"/>
+            <path d="M275 245 Q295 240 290 270 L270 268 Z"/>
+            <path d="M225 260 Q240 270 230 285 L210 278 Z"/>
+          </g>
+          <!-- eje -->
+          <line x1="250" y1="155" x2="250" y2="305" stroke="#c9962e" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="265" y="160" font-size="11" fill="#c9962e" font-weight="700">eje</text>
+          <!-- flechas rotación -->
+          <path d="M180 230 Q180 200 220 195" fill="none" stroke="#e3c067" stroke-width="2.5"/>
+          <polygon points="220,195 215,189 222,200" fill="#e3c067"/>
+          <path d="M320 230 Q320 260 280 265" fill="none" stroke="#e3c067" stroke-width="2.5"/>
+          <polygon points="280,265 287,260 283,270" fill="#e3c067"/>
+          <text x="250" y="350" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Duración: <tspan fill="#e3c067">24 horas (1 día)</tspan></text>
+          <text x="250" y="368" text-anchor="middle" font-size="12" fill="#9fb6c6" font-style="italic">Consecuencia: día y noche</text>
+        </g>
+        <!-- LADO DERECHO: TRASLACIÓN -->
+        <g>
+          <rect x="520" y="60" width="460" height="320" rx="14" fill="#15293d" stroke="#c9962e" stroke-width="2"/>
+          <text x="750" y="92" text-anchor="middle" font-size="20" font-weight="700" fill="#e3c067">TRASLACIÓN</text>
+          <text x="750" y="112" text-anchor="middle" font-size="13" fill="#9fb6c6" font-style="italic">la Tierra viaja alrededor del Sol</text>
+          <!-- Sol -->
+          <circle cx="750" cy="230" r="32" fill="#e3c067"/>
+          <g stroke="#e3c067" stroke-width="2"><line x1="750" y1="180" x2="750" y2="195"/><line x1="750" y1="265" x2="750" y2="280"/><line x1="700" y1="230" x2="715" y2="230"/><line x1="785" y1="230" x2="800" y2="230"/><line x1="715" y1="195" x2="725" y2="205"/><line x1="775" y1="205" x2="785" y2="195"/><line x1="715" y1="265" x2="725" y2="255"/><line x1="775" y1="255" x2="785" y2="265"/></g>
+          <text x="750" y="235" text-anchor="middle" font-size="13" fill="#16334f" font-weight="700">SOL</text>
+          <!-- Órbita -->
+          <ellipse cx="750" cy="230" rx="160" ry="80" fill="none" stroke="#5a8bb0" stroke-width="2" stroke-dasharray="4 4"/>
+          <!-- 4 posiciones de la Tierra (estaciones) -->
+          <g>
+            <circle cx="910" cy="230" r="14" fill="#2c6e7f"/>
+            <text x="935" y="234" font-size="11" fill="#e3c067" font-weight="700">VERANO</text>
+          </g>
+          <g>
+            <circle cx="590" cy="230" r="14" fill="#2c6e7f"/>
+            <text x="525" y="234" font-size="11" fill="#e3c067" font-weight="700" text-anchor="end">INVIERNO</text>
+          </g>
+          <g>
+            <circle cx="750" cy="150" r="14" fill="#2c6e7f"/>
+            <text x="750" y="138" font-size="11" fill="#e3c067" font-weight="700" text-anchor="middle">PRIMAVERA</text>
+          </g>
+          <g>
+            <circle cx="750" cy="310" r="14" fill="#2c6e7f"/>
+            <text x="750" y="338" font-size="11" fill="#e3c067" font-weight="700" text-anchor="middle">OTOÑO</text>
+          </g>
+          <text x="750" y="385" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Duración: <tspan fill="#e3c067">365 días (1 año)</tspan></text>
+        </g>
+      </svg>
+    </div>
+
+    <h3 class="sub">El movimiento de rotación</h3>
+    <p>La <span class="term" data-term="Rotación" data-def="Movimiento de la Tierra sobre sí misma, alrededor de un eje imaginario que pasa por los polos. Dura aproximadamente 24 horas.">rotación</span> es el giro de la Tierra <strong>sobre sí misma</strong>, alrededor de un eje imaginario que pasa por los polos. Una vuelta completa dura <strong>aproximadamente 24 horas</strong>: lo que llamamos <strong>un día</strong>.</p>
+    <p>La consecuencia principal de este movimiento es la <strong>sucesión del día y la noche</strong>: la cara de la Tierra que mira al Sol tiene día; la cara opuesta tiene noche. Por eso, mientras vos dormís, del otro lado del planeta hay personas que están almorzando.</p>
+
+    <h3 class="sub">El movimiento de traslación</h3>
+    <p>La <span class="term" data-term="Traslación" data-def="Movimiento de la Tierra alrededor del Sol. Dura aproximadamente 365 días. Junto con la inclinación del eje, produce las estaciones del año.">traslación</span> es el viaje de la Tierra <strong>alrededor del Sol</strong>. Una vuelta completa dura <strong>aproximadamente 365 días</strong>: lo que llamamos <strong>un año</strong>.</p>
+    <p>La consecuencia principal son las <strong>estaciones del año</strong> (primavera, verano, otoño, invierno). Esto pasa porque <strong>el eje de la Tierra está inclinado</strong>: a lo largo del año, distintas partes del planeta reciben más o menos luz solar.</p>
+
+    <div class="infobox">
+      <span class="ib-icon">🌍</span>
+      <h4>Cuadro 1 · Resumen rápido de los movimientos</h4>
+      <ul class="bullets">
+        <li><b>Rotación:</b> sobre sí misma · dura <b>24 horas</b> (1 día) · produce el <b>día y la noche</b>.</li>
+        <li><b>Traslación:</b> alrededor del Sol · dura <b>365 días</b> (1 año) · produce las <b>estaciones</b>.</li>
+      </ul>
+      <p style="margin-bottom:0"><strong>Tip:</strong> "rotación" se parece a "rotar" (girar). "Traslación" se parece a "trasladarse" (viajar). Eso te ayuda a no confundirlas.</p>
+    </div>
+
+    <div class="dato">
+      <span class="tag">¿SABÍAS QUE…?</span>
+      Por la rotación de la Tierra, <b>todos nosotros</b> estamos girando a más de <b>1.600 km/h</b> en el ecuador. No lo sentimos porque todo gira con nosotros: el aire, los edificios, vos.
+    </div>
+
+    <hr class="fancy">
+
+    <!-- ========= S3 ========= -->
+    <h2 class="section" id="s3"><span class="num">3</span> Los componentes naturales del ambiente</h2>
+
+    <p>El <span class="term" data-term="Ambiente" data-def="Conjunto de elementos naturales y construidos que rodean a los seres vivos. Está formado por la litosfera, la hidrosfera, la atmósfera y la biosfera.">ambiente</span> es todo lo que nos rodea. Para estudiarlo, los geógrafos lo dividen en <strong>cuatro grandes componentes</strong>, que se relacionan entre sí todo el tiempo.</p>
+
+    <div class="mapblock">
+      <div class="maptitle"><span>🌐 Los 4 componentes del ambiente</span><span>Todos se conectan entre sí</span></div>
+      <svg viewBox="0 0 1000 380" xmlns="http://www.w3.org/2000/svg" font-family="Cabin,sans-serif">
+        <rect width="1000" height="380" fill="#f1e6c8"/>
+        <text x="500" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#16334f">Los 4 componentes del ambiente</text>
+        <!-- 4 círculos solapados (diagrama de Venn estilizado) -->
+        <g>
+          <!-- LITOSFERA (marrón) -->
+          <circle cx="380" cy="220" r="115" fill="#7a5c20" fill-opacity="0.55" stroke="#5a4416" stroke-width="3"/>
+          <text x="290" y="200" font-size="18" font-weight="700" fill="#5a4416">LITOSFERA</text>
+          <text x="280" y="220" font-size="12" fill="#5a4416">la tierra firme</text>
+          <text x="280" y="235" font-size="12" fill="#5a4416">(rocas, suelo, montañas)</text>
+          <!-- HIDROSFERA (azul) -->
+          <circle cx="620" cy="220" r="115" fill="#1f5f7a" fill-opacity="0.55" stroke="#13455a" stroke-width="3"/>
+          <text x="650" y="200" font-size="18" font-weight="700" fill="#13455a">HIDROSFERA</text>
+          <text x="660" y="220" font-size="12" fill="#13455a">el agua</text>
+          <text x="660" y="235" font-size="12" fill="#13455a">(océanos, ríos, lagos, hielo)</text>
+          <!-- ATMÓSFERA (celeste pálido) -->
+          <circle cx="500" cy="140" r="115" fill="#9ec5da" fill-opacity="0.6" stroke="#5a8bb0" stroke-width="3"/>
+          <text x="500" y="92" text-anchor="middle" font-size="18" font-weight="700" fill="#16334f">ATMÓSFERA</text>
+          <text x="500" y="110" text-anchor="middle" font-size="12" fill="#16334f">el aire que envuelve a la Tierra</text>
+          <!-- BIOSFERA (verde) -->
+          <circle cx="500" cy="280" r="105" fill="#7da95a" fill-opacity="0.55" stroke="#4a7530" stroke-width="3"/>
+          <text x="500" y="345" text-anchor="middle" font-size="18" font-weight="700" fill="#2a4a18">BIOSFERA</text>
+          <text x="500" y="362" text-anchor="middle" font-size="12" fill="#2a4a18">todos los seres vivos</text>
+        </g>
+      </svg>
+      <div class="maplegend">
+        <div class="lg"><span class="swatch" style="background:#7a5c20"></span> Litosfera (tierra)</div>
+        <div class="lg"><span class="swatch" style="background:#1f5f7a"></span> Hidrosfera (agua)</div>
+        <div class="lg"><span class="swatch" style="background:#9ec5da"></span> Atmósfera (aire)</div>
+        <div class="lg"><span class="swatch" style="background:#7da95a"></span> Biosfera (vida)</div>
+      </div>
+    </div>
+
+    <ul class="bullets">
+      <li><strong>Litosfera</strong> <em>(de "litos" = piedra)</em>: la parte sólida del planeta. Incluye las rocas, el suelo, las montañas, los continentes y el fondo de los mares.</li>
+      <li><strong>Hidrosfera</strong> <em>(de "hidro" = agua)</em>: <span class="term" data-term="Hidrosfera" data-def="Conjunto de toda el agua de la Tierra, en cualquiera de sus formas (líquida, sólida o gaseosa). Incluye océanos, mares, ríos, lagos, glaciares, agua subterránea y vapor de agua.">toda el agua del planeta</span>: océanos, mares, ríos, lagos, glaciares, agua subterránea.</li>
+      <li><strong>Atmósfera</strong> <em>(de "atmos" = vapor)</em>: la capa de <span class="term" data-term="Atmósfera" data-def="Capa de aire que envuelve a la Tierra. Permite la vida, regula la temperatura y protege a los seres vivos de los rayos peligrosos del Sol.">aire que envuelve</span> a la Tierra. Permite que respiremos y nos protege de los rayos peligrosos del Sol.</li>
+      <li><strong>Biosfera</strong> <em>(de "bio" = vida)</em>: <span class="term" data-term="Biosfera" data-def="Conjunto de todos los seres vivos del planeta y de los lugares donde viven. Incluye plantas, animales, bacterias, hongos y los seres humanos.">todos los seres vivos</span> del planeta (plantas, animales, bacterias, hongos, personas) y los lugares donde viven.</li>
+    </ul>
+
+    <h3 class="sub">Los componentes se relacionan</h3>
+    <p>Estas cuatro "capas" <strong>no están separadas</strong>: están todo el tiempo intercambiando cosas. Por ejemplo:</p>
+    <ul class="bullets">
+      <li>Un <strong>árbol</strong> (biosfera) crece en el <strong>suelo</strong> (litosfera), toma <strong>agua</strong> de la lluvia (hidrosfera) y respira el <strong>aire</strong> (atmósfera).</li>
+      <li>Un <strong>río</strong> (hidrosfera) corre sobre el suelo (litosfera) y le da agua a las plantas y animales (biosfera).</li>
+      <li>El <strong>viento</strong> (atmósfera) erosiona las montañas (litosfera) durante millones de años.</li>
+    </ul>
+    <p>Por eso decimos que el ambiente es <strong>una sola gran red</strong>. Lo que pasa en una capa afecta a las otras.</p>
+
+    <div class="pensar">
+      <span class="lbl">Para pensar</span>
+      <p>Mirá por la ventana o pensá en tu barrio. Tratá de identificar <strong>un ejemplo de cada componente</strong>: algo de la litosfera, algo de la hidrosfera, algo de la atmósfera y algo de la biosfera. No es difícil: están en todos lados.</p>
+    </div>
+
+    <hr class="fancy">
+
+    <!-- ========= S4 ========= -->
+    <h2 class="section" id="s4"><span class="num">4</span> La corteza terrestre y las placas</h2>
+
+    <p>La Tierra no es maciza por dentro. Por dentro tiene <strong>varias capas</strong>, como una cebolla. Las tres principales son:</p>
+
+    <div class="mapblock">
+      <div class="maptitle"><span>🌋 La Tierra por dentro</span><span>Las tres capas principales</span></div>
+      <svg viewBox="0 0 1000 380" xmlns="http://www.w3.org/2000/svg" font-family="Cabin,sans-serif">
+        <rect width="1000" height="380" fill="#0e1c2c"/>
+        <!-- corte de la Tierra -->
+        <g transform="translate(280,190)">
+          <circle r="170" fill="#a83232" stroke="#5a1818" stroke-width="2"/>
+          <circle r="120" fill="#d4732a" stroke="#7a3a14" stroke-width="2"/>
+          <circle r="60" fill="#d4a843" stroke="#7a5a20" stroke-width="2"/>
+          <!-- corteza (capa fina) -->
+          <circle r="170" fill="none" stroke="#3a2c14" stroke-width="6" opacity="0.85"/>
+        </g>
+        <!-- líneas de referencia -->
+        <line x1="450" y1="80" x2="280" y2="40" stroke="#e3c067" stroke-width="1.5"/>
+        <line x1="450" y1="190" x2="340" y2="190" stroke="#e3c067" stroke-width="1.5"/>
+        <line x1="450" y1="240" x2="280" y2="220" stroke="#e3c067" stroke-width="1.5"/>
+        <line x1="450" y1="300" x2="280" y2="245" stroke="#e3c067" stroke-width="1.5"/>
+        <!-- etiquetas -->
+        <g font-size="15" fill="#fff">
+          <text x="465" y="84" font-weight="700" fill="#e3c067">CORTEZA</text>
+          <text x="465" y="105" font-size="12" fill="#cfe0e2">La capa más fina (de 5 a 70 km).</text>
+          <text x="465" y="122" font-size="12" fill="#cfe0e2">Acá vivimos. Es donde están los</text>
+          <text x="465" y="139" font-size="12" fill="#cfe0e2">continentes y el fondo de los océanos.</text>
+          <text x="465" y="194" font-weight="700" fill="#e3c067">MANTO</text>
+          <text x="465" y="215" font-size="12" fill="#cfe0e2">La capa más gruesa. Roca caliente,</text>
+          <text x="465" y="232" font-size="12" fill="#cfe0e2">en parte semi-líquida (magma).</text>
+          <text x="465" y="284" font-weight="700" fill="#e3c067">NÚCLEO</text>
+          <text x="465" y="305" font-size="12" fill="#cfe0e2">La parte más profunda. Está formado</text>
+          <text x="465" y="322" font-size="12" fill="#cfe0e2">por metales muy calientes (hierro, níquel).</text>
+        </g>
+        <text x="280" y="370" text-anchor="middle" font-size="11" fill="#9fb6c6" font-style="italic">Corte esquemático (no a escala)</text>
+      </svg>
+    </div>
+
+    <h3 class="sub">La corteza: donde vivimos</h3>
+    <p>La <span class="term" data-term="Corteza terrestre" data-def="Capa más externa y más fina de la Tierra. Comparada con el resto del planeta es muy delgada (de 5 a 70 km). Es donde están los continentes y el fondo de los océanos.">corteza terrestre</span> es la capa <strong>más fina</strong>, pero es la que más nos importa: es donde vivimos. Es una "cáscara" rocosa que cubre todo el planeta.</p>
+
+    <h3 class="sub">La corteza está rota en pedazos: las placas tectónicas</h3>
+    <p>Algo muy importante: la corteza <strong>no es entera</strong>. Está dividida en grandes piezas llamadas <span class="term" data-term="Placas tectónicas" data-def="Grandes 'piezas' en que está dividida la corteza terrestre. Se mueven muy lentamente sobre el manto, chocan, se rozan o se separan. Esos movimientos producen terremotos, volcanes y forman las montañas.">placas tectónicas</span>. Imaginá una cáscara de huevo agrietada: así está la Tierra.</p>
+
+    <p>Estas placas <strong>se mueven muy lentamente</strong> (unos pocos centímetros por año, lo mismo que crecen tus uñas). Pero como son enormes, cuando chocan o se rozan, producen efectos gigantes:</p>
+    <ul class="bullets">
+      <li><strong>Terremotos</strong> (cuando dos placas se mueven de golpe).</li>
+      <li><strong>Volcanes</strong> (cuando sale magma desde el interior).</li>
+      <li><strong>Montañas</strong> (cuando dos placas chocan y se "arrugan", se levanta una cordillera).</li>
+    </ul>
+
+    <div class="infobox">
+      <span class="ib-icon">⛰️</span>
+      <h4>Cuadro 2 · Por qué en Mendoza hay terremotos y volcanes</h4>
+      <p>El oeste de la Argentina (Mendoza, San Juan, Salta, Jujuy) está cerca del borde de dos placas que chocan: la <strong>placa de Nazca</strong> (debajo del océano Pacífico) y la <strong>placa Sudamericana</strong>.</p>
+      <p style="margin-bottom:0">Ese choque, sostenido durante millones de años, <strong>levantó la cordillera de los Andes</strong> y todavía hoy produce <strong>sismos y volcanes</strong> en esa región. La Geografía explica con un solo dibujo de placas algo que parecía un misterio.</p>
+    </div>
+
+    <hr class="fancy">
+
+    <!-- ========= S5 ========= -->
+    <h2 class="section" id="s5"><span class="num">5</span> Las formas del relieve</h2>
+
+    <figure class="media float-r">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Monta%C3%B1as%20de%20los%20Andes%20nevadas%202.JPG" alt="Cordillera de los Andes nevada" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this,'Cordillera de los Andes nevada')">
+      <figcaption><b>Cordillera de los Andes.</b> Las montañas se formaron, durante millones de años, por el choque de dos placas tectónicas.</figcaption>
+    </figure>
+
+    <p>El <span class="term" data-term="Relieve" data-def="Conjunto de formas que tiene la superficie de la Tierra: montañas, mesetas, llanuras, valles, costas, fosas, plataformas, etc.">relieve</span> son las <strong>formas que tiene la superficie de la Tierra</strong>. Algunas se ven a simple vista (una montaña, una llanura). Otras están <strong>bajo el mar</strong>, y son tan importantes como las de tierra firme.</p>
+
+    <h3 class="sub">Relieve continental (sobre tierra)</h3>
+    <p>Las formas principales son:</p>
+    <ul class="bullets">
+      <li><strong>Montañas:</strong> elevaciones altas y empinadas. Cuando muchas se agrupan, forman una <strong>cordillera</strong> (ejemplo: los Andes).</li>
+      <li><strong>Mesetas:</strong> superficies altas y bastante <strong>planas</strong> arriba (ejemplo: la Meseta Patagónica).</li>
+      <li><strong>Llanuras:</strong> grandes superficies <strong>bajas y planas</strong> (ejemplo: la Pampa).</li>
+      <li><strong>Valles:</strong> espacios <strong>bajos entre montañas</strong>, por donde suele correr un río.</li>
+      <li><strong>Costas:</strong> el lugar donde la tierra se encuentra con el mar (acantilados, playas, bahías).</li>
+    </ul>
+
+    <h3 class="sub">Relieve submarino (bajo el mar)</h3>
+    <p>El fondo del océano <strong>no es plano</strong>: también tiene su propio relieve. Las formas principales son:</p>
+    <ul class="bullets">
+      <li><strong>Plataforma continental:</strong> la parte del continente que está <strong>bajo el agua, pero poco profunda</strong> (suele tener pesca abundante).</li>
+      <li><strong>Talud continental:</strong> la "<strong>bajada</strong>" desde la plataforma hacia las grandes profundidades.</li>
+      <li><strong>Llanura abisal:</strong> el <strong>fondo profundo y plano</strong> del océano.</li>
+      <li><strong>Fosas marinas:</strong> las zonas <strong>más profundas</strong> del océano, verdaderas "grietas" submarinas (pueden tener más de 10.000 metros).</li>
+      <li><strong>Dorsales oceánicas:</strong> grandes <strong>cordilleras submarinas</strong> donde se forma nueva corteza.</li>
+    </ul>
+
+    <div class="mapblock">
+      <div class="maptitle"><span>📐 Relieve continental y submarino (perfil esquemático)</span><span>Una mirada de costado</span></div>
+      <svg viewBox="0 0 1000 380" xmlns="http://www.w3.org/2000/svg" font-family="Cabin,sans-serif">
+        <rect width="1000" height="220" fill="#cfe0e2"/>
+        <rect y="220" width="1000" height="160" fill="#1f5f7a"/>
+        <!-- TIERRA -->
+        <path d="M0,200 L120,180 L160,90 L210,160 L260,170 L310,140 L360,170 L420,185 L470,195 L520,210 L540,220 L555,250 L620,290 L780,310 L820,290 L880,295 L940,260 L1000,260 L1000,380 L0,380 Z" fill="#7a5c20" stroke="#3a2c14" stroke-width="1.5"/>
+        <!-- agua del océano -->
+        <rect x="540" y="220" width="460" height="40" fill="#1f5f7a" opacity=".6"/>
+        <!-- etiquetas tierra -->
+        <g font-size="11" font-weight="700" fill="#3a2c14">
+          <text x="60" y="195" text-anchor="middle">Llanura</text>
+          <text x="180" y="85" text-anchor="middle" fill="#16334f">Montaña</text>
+          <text x="280" y="125" text-anchor="middle">Valle</text>
+          <text x="390" y="170" text-anchor="middle">Meseta</text>
+          <text x="500" y="207" text-anchor="middle" fill="#16334f">Costa</text>
+        </g>
+        <!-- etiquetas mar -->
+        <g font-size="11" font-weight="700" fill="#fff">
+          <text x="580" y="245" text-anchor="middle">Plataforma</text>
+          <text x="610" y="290">Talud</text>
+          <text x="780" y="335" text-anchor="middle">Llanura abisal</text>
+          <text x="900" y="265" text-anchor="middle">Dorsal</text>
+        </g>
+        <!-- linea agua-aire -->
+        <line x1="0" y1="220" x2="1000" y2="220" stroke="#16334f" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="20" y="216" font-size="10" fill="#16334f">nivel del mar</text>
+        <text x="780" y="220" font-size="10" fill="#fff" text-anchor="middle" font-style="italic">océano</text>
+        <!-- fosa -->
+        <path d="M810,310 L830,360 L850,310" fill="#0e1c2c"/>
+        <text x="830" y="375" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">fosa</text>
+      </svg>
+    </div>
+
+    <figure class="media">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cataratas%20Iguazu%20vista%20general.JPG" alt="Cataratas del Iguazú" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this,'Cataratas del Iguazú')">
+      <figcaption><b>Cataratas del Iguazú</b> (frontera de Argentina y Brasil). El relieve (un escalón en la roca) hace que el río Iguazú "caiga" y forme las cataratas.</figcaption>
+    </figure>
+
+    <div class="dato">
+      <span class="tag">DATO IMPACTANTE</span>
+      La <b>Fosa de las Marianas</b>, en el océano Pacífico, llega a casi <b>11.000 metros de profundidad</b>. Si pusieras el monte Everest (la montaña más alta del mundo) dentro de esa fosa, todavía sobrarían más de 2.000 metros hasta llegar a la superficie.
+    </div>
+
+    <hr class="fancy">
+
+    <!-- ========= S6 ========= -->
+    <h2 class="section" id="s6"><span class="num">6</span> Las aguas: marinas y continentales</h2>
+
+    <p>El agua es uno de los rasgos más típicos de la Tierra. Cerca del <strong>71% del planeta</strong> está cubierto por agua. Pero <strong>no toda el agua es igual</strong>.</p>
+
+    <div class="tablewrap">
+      <table class="comp">
+        <caption>Cuadro comparativo · Aguas marinas vs. aguas continentales</caption>
+        <thead><tr><th>&nbsp;</th><th>Aguas marinas (océanos y mares)</th><th>Aguas continentales (en tierra firme)</th></tr></thead>
+        <tbody>
+          <tr><th>Dónde están</th><td>Cubriendo grandes partes del planeta entre los continentes</td><td>En la tierra: ríos, lagos, glaciares, aguas subterráneas</td></tr>
+          <tr><th>Cómo es el agua</th><td><b>Salada</b> (no se puede beber sin tratar)</td><td><b>Dulce</b> (potable o tratable)</td></tr>
+          <tr><th>Cuánta hay</th><td>La mayoría del agua del planeta (~97%)</td><td>Muy poca (~3%, y la mayor parte está congelada en glaciares)</td></tr>
+          <tr><th>Ejemplos</th><td>Océano Atlántico, Pacífico, Índico, Ártico, Antártico; mar Mediterráneo</td><td>Río Paraná, lago Nahuel Huapi, glaciar Perito Moreno, acuífero Guaraní</td></tr>
+          <tr><th>Usos humanos</th><td>Pesca, transporte, turismo</td><td><b>Beber, cocinar, regar, lavar</b>, generar energía</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">Las aguas marinas</h3>
+    <p>Los <span class="term" data-term="Océano" data-def="Gran masa de agua salada que cubre grandes partes del planeta entre los continentes. Hay cinco océanos: Pacífico, Atlántico, Índico, Ártico y Antártico.">océanos</span> son cinco: <strong>Pacífico, Atlántico, Índico, Ártico y Antártico</strong>. El más grande es el Pacífico. Los <strong>mares</strong> son partes más chicas y cerradas (ejemplo: el mar Mediterráneo).</p>
+    <p>Los océanos son fundamentales para la vida en el planeta: regulan el clima, producen gran parte del oxígeno que respiramos (a través de algas microscópicas) y son hogar de millones de especies.</p>
+
+    <h3 class="sub">Las aguas continentales</h3>
+    <p>El <strong>agua dulce</strong> está sobre la tierra (en ríos y lagos), debajo de la tierra (aguas <span class="term" data-term="Aguas subterráneas" data-def="Agua dulce que se encuentra bajo el suelo, en las grietas y poros de las rocas. Es una reserva enorme de agua potable.">subterráneas</span>) y congelada (en los glaciares).</p>
+    <ul class="bullets">
+      <li><strong>Ríos:</strong> corrientes de agua que nacen en zonas altas y desembocan en otros ríos, lagos o el mar (ejemplo: río Paraná).</li>
+      <li><strong>Lagos:</strong> grandes <strong>depósitos de agua</strong> rodeados de tierra (ejemplo: Nahuel Huapi).</li>
+      <li><strong>Glaciares:</strong> grandes masas de <strong>hielo</strong> que se mueven lentamente (ejemplo: Perito Moreno).</li>
+      <li><strong>Aguas subterráneas:</strong> el agua que está <strong>bajo el suelo</strong>, almacenada en los poros de las rocas.</li>
+    </ul>
+
+    <div class="infobox">
+      <span class="ib-icon">💧</span>
+      <h4>Cuadro 3 · El agua se mueve: el ciclo del agua</h4>
+      <p>El agua del planeta <strong>nunca se queda quieta</strong>. Está en movimiento permanente:</p>
+      <ul class="bullets">
+        <li>El Sol <strong>evapora</strong> el agua de los océanos, ríos y lagos. Sube en forma de vapor.</li>
+        <li>El vapor sube y forma las <strong>nubes</strong>.</li>
+        <li>Las nubes liberan agua como <strong>lluvia, nieve o granizo</strong>.</li>
+        <li>El agua que cae llega a los ríos, los lagos, los océanos… y vuelve a empezar.</li>
+      </ul>
+      <p style="margin-bottom:0">Eso se llama el <strong>ciclo del agua</strong>. Es por eso que el agua que tomás hoy <em>literalmente</em> puede haber sido lluvia, río, océano y nube hace miles de años. Es siempre la misma.</p>
+    </div>
+
+    <div class="pensar">
+      <span class="lbl">Para pensar</span>
+      <p>Aunque el 71% del planeta está cubierto por agua, solo una <strong>pequeña parte</strong> es agua dulce disponible para beber. ¿Por qué entonces decimos que el agua es un <em>recurso muy valioso que hay que cuidar</em>?</p>
+    </div>
+
+    <hr class="fancy">
+
+    <!-- ========= S7 ========= -->
+    <h2 class="section" id="s7"><span class="num">7</span> Cierre: una Tierra en movimiento</h2>
+
+    <p>Después de este recorrido, lo más importante para que te lleves es esto:</p>
+    <ul class="bullets">
+      <li>La Tierra <strong>se mueve</strong> de dos formas: <strong>rotación</strong> (día y noche) y <strong>traslación</strong> (estaciones).</li>
+      <li>El <strong>ambiente</strong> está formado por cuatro componentes que se relacionan entre sí: <strong>litosfera, hidrosfera, atmósfera y biosfera</strong>.</li>
+      <li>La <strong>corteza</strong> es la capa más fina y está dividida en <strong>placas tectónicas</strong> que se mueven y producen terremotos, volcanes y montañas.</li>
+      <li>El <strong>relieve</strong> tiene formas continentales (montañas, llanuras, mesetas, valles, costas) y submarinas (plataforma, talud, llanura abisal, fosas, dorsales).</li>
+      <li>El <strong>agua</strong> se divide en marina (salada, 97%) y continental (dulce, 3%) — y siempre está en movimiento gracias al ciclo del agua.</li>
+    </ul>
+
+    <div class="bridgebox">
+      <h4>→ Para llevarte de la unidad</h4>
+      <p>Ahora que entendés cómo funciona la Tierra "por dentro", vas a poder estudiar mejor cualquier paisaje, cualquier región, cualquier país. Porque <strong>todo lo que vemos en la superficie</strong> —una montaña, un río, un bosque, una ciudad— <strong>tiene una explicación</strong> en estos componentes y sus relaciones.</p>
+    </div>
+
+    <!-- ========= ACTIVIDAD ========= -->
+    <div class="actividad" id="actividad">
+      <h3>Actividad para la carpeta</h3>
+      <p class="actsub">Esta actividad se hace en la <b>carpeta</b>. Cada punto va con su título y se entrega prolijo. Son consignas <b>cortas y claras</b>: se resuelven con la información del artículo. La actividad <b>5</b> tiene clave de autocorrección oculta.</p>
+      <ol class="acts">
+        <li><b>Cuadro de los movimientos.</b> Copiá en tu carpeta este cuadro y completalo con la información del artículo:
+          <table class="mini-table">
+            <thead><tr><th>&nbsp;</th><th>Rotación</th><th>Traslación</th></tr></thead>
+            <tbody>
+              <tr><td><b>¿Sobre qué se mueve?</b></td><td></td><td></td></tr>
+              <tr><td><b>¿Cuánto dura?</b></td><td></td><td></td></tr>
+              <tr><td><b>¿Qué produce?</b></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </li>
+        <li><b>Los 4 componentes del ambiente.</b> En tu carpeta, hacé un cuadro de <strong>4 columnas</strong> con este encabezado:<br>
+          <em>"Componente / Qué incluye / Ejemplo en mi barrio o ciudad / Dibujo"</em><br>
+          Completalo con: <em>litosfera, hidrosfera, atmósfera y biosfera</em>. El dibujito puede ser sencillo (no se evalúa cómo dibujás, sino que esté).
+        </li>
+        <li><b>Vocabulario clave.</b> Copiá y definí con tus palabras las siguientes palabras: <em>ambiente, litosfera, hidrosfera, atmósfera, biosfera, corteza terrestre, placas tectónicas, relieve, océano.</em> Si necesitás pista, tocá las palabras subrayadas del artículo: tienen la definición.</li>
+        <li><b>Formas de relieve.</b> En tu carpeta, dibujá <strong>tres formas de relieve continental</strong> (por ejemplo: una montaña, una llanura, una meseta) y, debajo de cada una, escribí su nombre y una breve definición (1 renglón). Hacé lo mismo con <strong>dos formas de relieve submarino</strong> (por ejemplo: plataforma continental y fosa marina).</li>
+        <li><b>Verdadero o falso.</b> Copiá las oraciones en tu carpeta. Para cada una poné <strong>V</strong> o <strong>F</strong>. <em>(La clave está oculta más abajo: usala solo después de responder.)</em>
+          <ol style="margin:8px 0 4px 22px;padding:0;">
+            <li>La rotación de la Tierra dura 365 días.</li>
+            <li>El movimiento de traslación es la causa principal de las estaciones del año.</li>
+            <li>La hidrosfera está formada por todos los seres vivos del planeta.</li>
+            <li>La corteza terrestre es la capa más gruesa de la Tierra.</li>
+            <li>Las placas tectónicas se mueven muy lentamente; cuando chocan o se rozan, producen terremotos.</li>
+            <li>Los océanos están formados por agua dulce y se pueden beber sin problemas.</li>
+            <li>El agua del planeta nunca se queda quieta: se mueve en el ciclo del agua.</li>
+          </ol>
+          <details class="reveal" style="margin-top:12px">
+            <summary>Clave de respuestas (tocá para abrir SOLO después de responder)</summary>
+            <div class="revbody">
+              <b>Respuestas correctas:</b>
+              <ol>
+                <li><b>F</b> — La rotación dura <b>24 horas</b> (un día). La que dura 365 días es la traslación.</li>
+                <li><b>V</b> — La traslación, junto con la inclinación del eje, produce las estaciones.</li>
+                <li><b>F</b> — La hidrosfera es el agua. Los seres vivos forman la <b>biosfera</b>.</li>
+                <li><b>F</b> — La corteza es la capa más <b>fina</b>. La más gruesa es el manto.</li>
+                <li><b>V</b> — Por eso en zonas como Mendoza hay terremotos: están sobre el borde de dos placas.</li>
+                <li><b>F</b> — Los océanos tienen agua <b>salada</b>. No se pueden beber sin tratamiento.</li>
+                <li><b>V</b> — El ciclo del agua mueve el agua constantemente: evaporación, nubes, lluvia, ríos, mar, otra vez evaporación.</li>
+              </ol>
+            </div>
+          </details>
+        </li>
+      </ol>
+    </div>
+
+    <!-- ========= QUIZ ========= -->
+    <div class="quiz" id="quiz">
+      <h3>★ Quiz rápido: ¿cuánto te quedó?</h3>
+      <p class="qsub">5 preguntas con corrección al instante. Es un buen repaso antes o después de la actividad.</p>
+
+      <div class="qitem" data-correct="1">
+        <div class="qtext">1. ¿Qué produce la rotación de la Tierra?</div>
+        <div class="qopts">
+          <button>Las estaciones del año.</button>
+          <button>La sucesión del día y la noche.</button>
+          <button>Las mareas del océano.</button>
+        </div>
+        <div class="qfeedback">Correcto. Mientras una cara de la Tierra mira al Sol (día), la otra está en sombra (noche). Una vuelta completa dura 24 horas.</div>
+      </div>
+
+      <div class="qitem" data-correct="0">
+        <div class="qtext">2. ¿Cuál de estos es un componente del ambiente?</div>
+        <div class="qopts">
+          <button>La biosfera, formada por todos los seres vivos.</button>
+          <button>La rotación.</button>
+          <button>La cordillera de los Andes.</button>
+        </div>
+        <div class="qfeedback">Correcto. Los componentes del ambiente son cuatro: litosfera (tierra), hidrosfera (agua), atmósfera (aire) y biosfera (vida).</div>
+      </div>
+
+      <div class="qitem" data-correct="2">
+        <div class="qtext">3. La corteza terrestre…</div>
+        <div class="qopts">
+          <button>Es la capa más profunda y caliente de la Tierra.</button>
+          <button>Está formada solamente por agua.</button>
+          <button>Es la capa más fina y está dividida en placas tectónicas que se mueven lentamente.</button>
+        </div>
+        <div class="qfeedback">Correcto. La corteza es la "cáscara" rocosa del planeta. Está agrietada en placas que se mueven y producen terremotos, volcanes y montañas.</div>
+      </div>
+
+      <div class="qitem" data-correct="1">
+        <div class="qtext">4. ¿Cuál de estas es una forma de relieve <em>submarino</em>?</div>
+        <div class="qopts">
+          <button>La meseta.</button>
+          <button>La fosa marina.</button>
+          <button>La cordillera de los Andes.</button>
+        </div>
+        <div class="qfeedback">Correcto. Las fosas marinas son zonas profundas del fondo del océano. La meseta y la cordillera son formas del relieve continental.</div>
+      </div>
+
+      <div class="qitem" data-correct="0">
+        <div class="qtext">5. ¿Por qué decimos que el agua dulce es un recurso valioso que hay que cuidar?</div>
+        <div class="qopts">
+          <button>Porque solo una pequeña parte del agua del planeta es dulce (cerca del 3%), y la mayoría está congelada.</button>
+          <button>Porque toda el agua del planeta es dulce.</button>
+          <button>Porque el agua salada se puede beber sin tratamiento.</button>
+        </div>
+        <div class="qfeedback">Correcto. La inmensa mayoría del agua de la Tierra es salada. La poca agua dulce disponible para consumo es un recurso muy valioso.</div>
+      </div>
+
+      <div id="qscore">Respondidas: 0 / 5</div>
+    </div>
+
+  </div><!-- /pad -->
+
+  <footer class="colophon">
+    <b>La Tierra, sus movimientos y el ambiente</b> · Material educativo para 1.º año de secundaria.<br>
+    Colegio N.º 9 &ldquo;Urquiza&rdquo; · Materia: Geografía · Profesor: Nazareno Cruz Sosa.<br>
+    Artículo de elaboración propia con fines pedagógicos. Imágenes libres / de dominio público a través de Wikimedia Commons: <i>The Blue Marble</i> (Apolo 17, 1972); Cordillera de los Andes nevada; Cataratas del Iguazú. Los diagramas (movimientos de la Tierra, capas internas, componentes del ambiente, perfil de relieve) son ilustraciones esquemáticas originales.<br>
+    <span style="color:#7a93a0">Nota pedagógica: los diagramas no están a escala. Las cifras (porcentajes de agua, profundidad de las fosas, velocidades de las placas) se presentan de forma simplificada para este nivel.</span>
+  </footer>
+
+</div><!-- /sheet -->
+
+<div id="glosspop"></div>
+
+<script>
+var pb=document.getElementById('progress-bar');
+window.addEventListener('scroll',function(){
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  pb.style.width=(h>0?(window.scrollY/h)*100:0)+'%';
+});
+function imgFail(img,label){
+  var d=document.createElement('div');
+  d.className='imgfallback';
+  d.innerHTML='<div class="fi">&#128444;</div><div><b>'+label+'</b><br><span style="font-size:12px">(imagen libre / de dominio público &mdash; se ve con conexión a internet)</span></div>';
+  if(img.parentNode){img.parentNode.replaceChild(d,img);}
+}
+var pop=document.getElementById('glosspop');
+document.querySelectorAll('.term').forEach(function(t){
+  t.addEventListener('click',function(e){
+    e.stopPropagation();
+    pop.innerHTML='<span class="close">&#10005;</span><b>'+t.dataset.term+'</b>'+t.dataset.def;
+    pop.style.display='block';
+    var r=t.getBoundingClientRect();
+    var pw=Math.min(300,window.innerWidth-24);
+    var left=Math.max(12,Math.min(r.left,window.innerWidth-pw-12));
+    var top=r.bottom+8;
+    if(top+170>window.innerHeight){top=Math.max(12,r.top-180);}
+    pop.style.left=left+'px';pop.style.top=top+'px';
+    pop.querySelector('.close').addEventListener('click',function(){pop.style.display='none';});
+  });
+});
+document.addEventListener('click',function(){pop.style.display='none';});
+pop.addEventListener('click',function(e){e.stopPropagation();});
+window.addEventListener('scroll',function(){pop.style.display='none';});
+(function(){
+  var answered={};
+  document.querySelectorAll('.qitem').forEach(function(item,idx){
+    var correct=parseInt(item.dataset.correct,10);
+    var btns=item.querySelectorAll('.qopts button');
+    var fb=item.querySelector('.qfeedback');
+    btns.forEach(function(btn,i){
+      btn.addEventListener('click',function(){
+        if(answered['q'+idx]){return;}
+        answered['q'+idx]=true;
+        if(i===correct){btn.classList.add('correct');}
+        else{btn.classList.add('wrong');btns[correct].classList.add('correct');}
+        fb.classList.add('show');
+        var n=Object.keys(answered).length;
+        document.getElementById('qscore').textContent='Respondidas: '+n+' / 5'+(n===5?'  ·  ¡Repasá las explicaciones y listo!':'');
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

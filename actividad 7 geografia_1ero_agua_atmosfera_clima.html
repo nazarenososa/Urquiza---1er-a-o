@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agua, atmósfera y clima · Cambio climático</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cabin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* nueva paleta: azul atmosférico + ámbar/terracota */
+  --primary:#1d4565; --primary-deep:#0e2a3e; --primary-soft:#26577a;
+  --accent:#e29637; --accent-light:#f3b766; --accent-warm:#d97042;
+  --teal:#2e8a99; --sky:#5fa8c9; --sky-soft:#a8d0e0;
+  --paper:#f6efdb; --paper-soft:#f0e7cc; --cream:#faf3e0;
+  --ink:#2a2418; --ink-soft:#5a4d36; --muted:#8a7e62;
+  --crimson:#b3392c; --green:#3e7d4f;
+  --shadow:rgba(14,42,62,.22);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:'EB Garamond',Georgia,serif;font-size:19px;line-height:1.72;color:var(--ink);
+  background:linear-gradient(rgba(14,42,62,.94),rgba(14,42,62,.94)),
+    repeating-linear-gradient(45deg,#163047 0 22px,#173248 22px 44px);}
+#progress-bar{position:fixed;top:0;left:0;height:5px;width:0%;
+  background:linear-gradient(90deg,var(--accent),var(--accent-light));
+  z-index:2000;transition:width .1s linear;box-shadow:0 0 8px rgba(243,183,102,.7);}
+nav.topnav{position:sticky;top:0;z-index:1500;background:rgba(14,42,62,.96);
+  border-bottom:2px solid var(--accent);display:flex;flex-wrap:wrap;gap:2px 14px;
+  padding:9px 18px;font-family:'Cabin',sans-serif;font-size:14px;backdrop-filter:blur(4px);}
+nav.topnav .brand{color:var(--accent-light);font-weight:700;letter-spacing:.5px;margin-right:auto;}
+nav.topnav a{color:#dde6ed;text-decoration:none;padding:3px 7px;border-radius:5px;transition:.18s;}
+nav.topnav a:hover{background:var(--teal);color:#fff;}
+.sheet{max-width:1000px;margin:26px auto 60px;background:var(--paper);
+  background-image:radial-gradient(circle at 12% 8%,rgba(95,168,201,.10) 0,transparent 32%),
+    radial-gradient(circle at 88% 92%,rgba(226,150,55,.10) 0,transparent 32%);
+  box-shadow:0 18px 50px rgba(0,0,0,.45);border:1px solid #c9b88a;border-radius:4px;overflow:hidden;}
+.pad{padding:30px 56px 46px;}
+@media(max-width:680px){.pad{padding:24px 22px 36px;}}
+header.hero{position:relative;background:linear-gradient(160deg,var(--primary) 0%,var(--primary-deep) 70%,#08202f 100%);
+  color:var(--paper);padding:46px 56px 54px;overflow:hidden;border-bottom:4px solid var(--accent);}
+header.hero .icon-bg{position:absolute;right:-40px;top:50%;transform:translateY(-50%);
+  width:340px;height:340px;opacity:.18;}
+header.hero .eyebrow{font-family:'Cabin',sans-serif;letter-spacing:3px;text-transform:uppercase;
+  font-size:13px;color:var(--accent-light);margin:0 0 10px;}
+header.hero h1{font-family:'Cinzel',serif;font-weight:700;font-size:36px;line-height:1.16;margin:0 0 8px;
+  color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.4);position:relative;z-index:2;}
+header.hero h1 .sub{display:block;font-size:20px;color:var(--accent-light);font-weight:500;margin-top:6px;}
+header.hero p.lead{position:relative;z-index:2;max-width:660px;font-size:18px;color:#e3d9b8;margin:14px 0 0;}
+header.hero .meta{position:relative;z-index:2;margin-top:20px;font-family:'Cabin',sans-serif;font-size:13px;
+  color:#a8c0d4;display:flex;gap:18px;flex-wrap:wrap;}
+header.hero .meta span{border-left:2px solid var(--accent);padding-left:8px;}
+header.hero .credit{position:relative;z-index:2;margin-top:18px;display:inline-block;
+  font-family:'Cabin',sans-serif;font-size:13.5px;color:#e3d9b8;
+  background:rgba(0,0,0,.25);border:1px solid var(--accent);
+  border-radius:8px;padding:8px 14px;line-height:1.5;}
+header.hero .credit b{color:var(--accent-light);}
+@media(max-width:680px){header.hero{padding:32px 22px 38px;}header.hero h1{font-size:26px;}
+  header.hero h1 .sub{font-size:16px;}header.hero .icon-bg{width:210px;opacity:.13;}}
+.howto{background:var(--primary);color:var(--paper);font-family:'Cabin',sans-serif;font-size:14.5px;
+  padding:14px 56px;display:flex;gap:22px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #c9b88a;}
+.howto b{color:var(--accent-light);}
+.howto .chip{background:rgba(255,255,255,.08);padding:4px 10px;border-radius:20px;border:1px solid rgba(243,183,102,.4);}
+@media(max-width:680px){.howto{padding:14px 22px;}}
+h2.section{font-family:'Cinzel',serif;font-size:25px;color:var(--primary);
+  margin:48px 0 4px;padding-bottom:8px;border-bottom:3px double var(--accent);
+  display:flex;align-items:baseline;gap:14px;scroll-margin-top:70px;}
+h2.section .num{font-family:'Cinzel',serif;background:var(--primary);color:var(--accent-light);
+  font-size:17px;width:38px;height:38px;min-width:38px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;box-shadow:0 3px 8px var(--shadow);}
+h3.sub{font-family:'Cabin',sans-serif;font-weight:700;font-size:20px;color:var(--teal);margin:30px 0 6px;}
+p{margin:12px 0;}
+.first-section p:first-of-type::first-letter{font-family:'Cinzel',serif;font-size:62px;line-height:.8;float:left;
+  color:var(--accent-warm);margin:6px 10px 0 0;}
+ul.bullets{margin:12px 0 12px 4px;padding-left:24px;}
+ul.bullets li{margin:7px 0;}
+ul.bullets li::marker{color:var(--accent);font-size:1.1em;}
+strong{color:var(--primary-deep);}
+em.kw{font-style:normal;font-weight:600;color:var(--accent-warm);}
+.term{border-bottom:2px dotted var(--teal);cursor:help;color:var(--teal);font-weight:600;}
+.term:hover{background:rgba(46,138,153,.14);}
+#glosspop{position:fixed;z-index:3000;max-width:300px;background:var(--primary-deep);color:var(--paper);
+  border:2px solid var(--accent);border-radius:8px;padding:12px 14px;font-family:'Cabin',sans-serif;
+  font-size:14.5px;line-height:1.55;box-shadow:0 10px 30px rgba(0,0,0,.5);display:none;}
+#glosspop b{color:var(--accent-light);display:block;margin-bottom:3px;font-size:15px;}
+#glosspop .close{float:right;cursor:pointer;color:#a8c0d4;font-weight:700;margin-left:8px;}
+.infobox{position:relative;margin:26px 0;background:linear-gradient(180deg,#fdf5d8,#f0e3b8);
+  border:1.5px solid var(--accent);border-radius:10px;padding:20px 22px 18px;box-shadow:0 6px 18px var(--shadow);}
+.infobox::before{content:"CUADRO INFORMATIVO";position:absolute;top:-13px;left:20px;
+  background:var(--primary);color:var(--accent-light);font-family:'Cabin',sans-serif;
+  font-size:11px;letter-spacing:1.5px;padding:3px 12px;border-radius:14px;}
+.infobox h4{font-family:'Cinzel',serif;font-size:19px;color:var(--primary);margin:6px 0 8px;}
+.infobox .ib-icon{font-size:30px;float:right;margin:-4px 0 6px 12px;}
+.dato{background:var(--primary);color:var(--paper);border-radius:10px;padding:16px 18px;
+  border-left:5px solid var(--accent);box-shadow:0 6px 16px var(--shadow);
+  font-family:'Cabin',sans-serif;font-size:15px;line-height:1.55;margin:18px 0;}
+.dato .tag{display:inline-block;font-size:11px;letter-spacing:1.5px;color:var(--primary-deep);
+  background:var(--accent-light);padding:2px 9px;border-radius:10px;margin-bottom:8px;font-weight:700;}
+.dato b{color:var(--accent-light);}
+.dato.warn{background:linear-gradient(160deg,#3c1a14,#1c0a08);border-left-color:var(--accent-warm);}
+.dato.warn .tag{background:var(--accent-warm);color:#fff;}
+.dato.warn b{color:var(--accent-light);}
+.pensar{background:#eaf3ee;border:1.5px dashed var(--green);border-radius:10px;
+  padding:16px 20px 16px 54px;margin:24px 0;position:relative;}
+.pensar::before{content:"?";position:absolute;left:14px;top:14px;width:28px;height:28px;
+  background:var(--green);color:#fff;font-family:'Cinzel',serif;font-weight:700;font-size:18px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.pensar .lbl{font-family:'Cabin',sans-serif;font-weight:700;color:var(--green);font-size:13px;letter-spacing:1px;text-transform:uppercase;}
+.pensar p{margin:4px 0 0;}
+figure.media{margin:24px 0;background:#fff;border:1px solid #c9b88a;
+  border-radius:8px;overflow:hidden;box-shadow:0 6px 18px var(--shadow);}
+figure.media.float-r{float:right;width:300px;margin:6px 0 18px 26px;}
+figure.media.float-l{float:left;width:300px;margin:6px 26px 18px 0;}
+figure.media img{display:block;width:100%;height:auto;background:var(--paper-soft);}
+figure.media figcaption{font-family:'Cabin',sans-serif;font-size:13px;color:var(--ink-soft);
+  padding:9px 14px;background:var(--paper-soft);border-top:1px solid #d8c39a;}
+figure.media figcaption b{color:var(--primary);}
+.imgfallback{width:100%;min-height:170px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  background:repeating-linear-gradient(45deg,#e6d6a5 0 14px,#d8c692 14px 28px);
+  color:var(--ink-soft);font-family:'Cabin',sans-serif;font-size:13px;padding:18px;}
+.imgfallback .fi{font-size:34px;margin-bottom:6px;}
+@media(max-width:680px){figure.media.float-r,figure.media.float-l{float:none;width:100%;margin:20px 0;}}
+.mapblock{margin:26px 0;border:1px solid #c9b88a;border-radius:10px;
+  background:var(--paper);box-shadow:0 6px 18px var(--shadow);overflow:hidden;}
+.mapblock .maptitle{background:var(--primary);color:var(--paper);
+  font-family:'Cabin',sans-serif;font-size:14px;font-weight:600;
+  padding:9px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+.mapblock svg{display:block;width:100%;height:auto;}
+.maplegend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px 16px;
+  font-family:'Cabin',sans-serif;font-size:13.5px;background:var(--paper-soft);border-top:1px solid #d8c39a;}
+.maplegend .lg{display:flex;align-items:center;gap:7px;padding:3px 7px;border-radius:6px;}
+.maplegend .swatch{width:20px;height:14px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.2);}
+.tablewrap{overflow-x:auto;margin:24px 0;border-radius:10px;box-shadow:0 6px 18px var(--shadow);}
+table.comp{width:100%;border-collapse:collapse;background:#fff;
+  font-family:'Cabin',sans-serif;font-size:14px;min-width:560px;}
+table.comp caption{caption-side:top;background:var(--primary);color:var(--paper);
+  font-weight:600;padding:9px 14px;font-size:14px;text-align:left;}
+table.comp th,table.comp td{border:1px solid #d8c39a;padding:9px 11px;vertical-align:top;}
+table.comp thead th{background:var(--teal);color:#fff;font-size:14.5px;}
+table.comp tbody th{background:var(--paper-soft);color:var(--primary);text-align:left;width:130px;}
+table.comp tbody tr:nth-child(even) td{background:#fdf6e0;}
+table.comp td b{color:var(--accent-warm);}
+.quiz{background:var(--primary);color:var(--paper);border-radius:12px;
+  padding:24px 26px;margin:30px 0 10px;box-shadow:0 8px 22px var(--shadow);}
+.quiz h3{font-family:'Cinzel',serif;color:var(--accent-light);margin:0 0 4px;font-size:22px;}
+.quiz .qsub{font-family:'Cabin',sans-serif;font-size:14px;color:#a8c0d4;margin-bottom:14px;}
+.qitem{margin:18px 0;}
+.qitem .qtext{font-family:'Cabin',sans-serif;font-weight:600;font-size:16px;margin-bottom:8px;}
+.qopts{display:flex;flex-direction:column;gap:7px;}
+.qopts button{text-align:left;font-family:'Cabin',sans-serif;font-size:15px;
+  background:rgba(255,255,255,.07);color:var(--paper);
+  border:1.5px solid rgba(243,183,102,.35);border-radius:7px;
+  padding:9px 13px;cursor:pointer;transition:.15s;}
+.qopts button:hover{background:rgba(255,255,255,.16);}
+.qopts button.correct{background:var(--green);border-color:#bfe6c8;color:#fff;}
+.qopts button.wrong{background:var(--crimson);border-color:#e8b3ac;color:#fff;}
+.qfeedback{font-family:'Cabin',sans-serif;font-size:14px;margin-top:8px;
+  padding:8px 12px;border-radius:6px;background:rgba(243,183,102,.14);
+  border-left:3px solid var(--accent);display:none;}
+.qfeedback.show{display:block;}
+#qscore{font-family:'Cabin',sans-serif;font-weight:700;color:var(--accent-light);margin-top:14px;font-size:15px;}
+.bridgebox{background:linear-gradient(160deg,var(--teal),var(--primary));
+  color:var(--paper);border-radius:12px;padding:22px 26px;margin:26px 0;
+  box-shadow:0 8px 22px var(--shadow);border:1px solid var(--accent);}
+.bridgebox h4{font-family:'Cinzel',serif;color:var(--accent-light);margin:0 0 6px;font-size:20px;}
+.bridgebox p{margin:8px 0;}
+.actividad{position:relative;margin:34px 0 14px;
+  background:repeating-linear-gradient(transparent 0 30px,#e6efe9 30px 31px);
+  background-color:#f4faf5;border:2px solid var(--green);border-radius:12px;
+  padding:30px 28px 26px;box-shadow:0 8px 22px var(--shadow);}
+.actividad::before{content:"📓 ACTIVIDAD PARA LA CARPETA";position:absolute;top:-15px;left:24px;
+  background:var(--green);color:#fff;font-family:'Cabin',sans-serif;
+  font-size:12px;letter-spacing:1.5px;padding:5px 14px;border-radius:14px;font-weight:700;}
+.actividad h3{font-family:'Cinzel',serif;font-size:22px;color:var(--green);margin:6px 0 6px;}
+.actividad .actsub{font-family:'Cabin',sans-serif;font-size:14.5px;color:var(--ink-soft);margin:0 0 16px;}
+.actividad ol.acts{counter-reset:item;list-style:none;padding-left:0;margin:0;}
+.actividad ol.acts > li{counter-increment:item;padding:14px 14px 14px 56px;position:relative;
+  background:rgba(255,255,255,.55);border-radius:8px;margin-bottom:12px;
+  font-family:'Cabin',sans-serif;font-size:16px;line-height:1.6;}
+.actividad ol.acts > li::before{content:counter(item);position:absolute;left:14px;top:14px;
+  width:28px;height:28px;background:var(--green);color:#fff;font-weight:700;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;}
+.actividad ol.acts > li b{color:var(--primary-deep);}
+.actividad ol.acts > li em{font-style:italic;color:var(--ink-soft);}
+.actividad .mini-table{margin:8px 0 0;border-collapse:collapse;width:100%;font-size:14px;}
+.actividad .mini-table th,.actividad .mini-table td{border:1px solid #b8d4bd;padding:6px 8px;text-align:left;vertical-align:top;}
+.actividad .mini-table th{background:rgba(62,125,79,.18);color:var(--primary-deep);font-weight:700;}
+.actividad .reveal{margin-top:14px;}
+.actividad .reveal summary{cursor:pointer;font-family:'Cabin',sans-serif;font-weight:700;
+  color:var(--green);background:rgba(62,125,79,.12);padding:10px 14px;border-radius:8px;
+  border-left:3px solid var(--green);font-size:15px;list-style:none;}
+.actividad .reveal summary::before{content:"🔒 ";margin-right:4px;}
+.actividad .reveal[open] summary::before{content:"🔓 ";}
+.actividad .reveal .revbody{background:#fff;border:1px solid var(--green);
+  border-radius:8px;padding:12px 16px;margin-top:8px;font-family:'Cabin',sans-serif;font-size:14.5px;}
+.actividad .reveal .revbody b{color:var(--green);}
+.actividad .reveal .revbody ol{margin:6px 0 0 22px;padding:0;}
+.actividad .reveal .revbody ol li{margin:4px 0;}
+.keyword-strip{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;}
+.keyword-strip span{font-family:'Cabin',sans-serif;font-size:13px;background:var(--paper-soft);
+  border:1px solid var(--accent);color:var(--ink-soft);padding:4px 11px;border-radius:14px;}
+hr.fancy{border:none;height:24px;margin:34px 0 0;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='24'><path d='M0 12 H40 M80 12 H120' stroke='%23e29637' stroke-width='2'/><circle cx='60' cy='12' r='6' fill='%235fa8c9' stroke='%231d4565' stroke-width='1.5'/></svg>") center/120px 24px no-repeat;}
+footer.colophon{background:var(--primary-deep);color:#a8c0d4;
+  font-family:'Cabin',sans-serif;font-size:12.5px;padding:22px 56px;line-height:1.7;}
+footer.colophon b{color:var(--accent-light);}
+.clear{clear:both;}
+@media print{
+  body{background:#fff;}
+  nav.topnav,#progress-bar,.howto{display:none;}
+  .sheet{box-shadow:none;margin:0;max-width:none;border:none;}
+  .dato,.quiz,.bridgebox,.actividad{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  h2.section{break-after:avoid;}
+  figure.media,.infobox,.quiz,.mapblock,.actividad{break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<div id="progress-bar"></div>
+
+<nav class="topnav">
+  <span class="brand">☁️ Agua, atmósfera y clima</span>
+  <a href="#s1">1. Intro</a>
+  <a href="#s2">2. Agua y sociedad</a>
+  <a href="#s3">3. Atmósfera</a>
+  <a href="#s4">4. Climas</a>
+  <a href="#s5">5. Cambio climático</a>
+  <a href="#s6">6. Cierre</a>
+  <a href="#actividad">📓 Actividad</a>
+  <a href="#quiz">★ Quiz</a>
+</nav>
+
+<div class="sheet">
+
+  <header class="hero">
+    <svg class="icon-bg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <!-- nubes y gota de agua -->
+      <g fill="none" stroke="#f3b766" stroke-width="2">
+        <ellipse cx="100" cy="100" rx="92" ry="92"/>
+        <path d="M40 90 Q55 78 75 84 Q80 70 100 70 Q120 68 130 84 Q150 80 158 100 Q150 110 130 108 L75 108 Q55 110 40 90 Z"/>
+      </g>
+      <!-- gota -->
+      <path d="M100 120 L92 145 Q92 160 100 160 Q108 160 108 145 Z" fill="#5fa8c9" opacity=".7"/>
+      <!-- sol detrás -->
+      <g stroke="#f3b766" stroke-width="2.5" fill="none">
+        <circle cx="140" cy="62" r="14"/>
+        <line x1="140" y1="38" x2="140" y2="46"/><line x1="140" y1="78" x2="140" y2="86"/>
+        <line x1="116" y1="62" x2="124" y2="62"/><line x1="156" y1="62" x2="164" y2="62"/>
+      </g>
+    </svg>
+    <p class="eyebrow">Geografía · 1.º año · Agua, atmósfera y clima</p>
+    <h1>Agua, atmósfera y clima
+      <span class="sub">Cómo funciona el aire del planeta y cómo se conecta con nuestra vida</span>
+    </h1>
+    <p class="lead">El agua y el aire son los dos recursos más vitales del planeta. Sin ellos, nada vivo podría existir. Pero los seres humanos los usamos, los modificamos y, en los últimos siglos, los pusimos bajo presión. En esta lectura vas a entender cómo se relacionan agua y sociedad, cómo funciona la atmósfera, cuáles son los climas del mundo y por qué hablamos de "cambio climático".</p>
+    <div class="meta">
+      <span>Lectura interactiva</span>
+      <span>Diagramas · cuadros · fotos</span>
+      <span>Con quiz y actividad final</span>
+    </div>
+    <div class="credit">Colegio N.º 9 &ldquo;Urquiza&rdquo; &nbsp;·&nbsp; Materia: <b>Geografía</b> &nbsp;·&nbsp; Profesor: <b>Nazareno Cruz Sosa</b></div>
+  </header>
+
+  <div class="howto">
+    <b>Cómo aprovechar esta lectura:</b>
+    <span class="chip">🖱️ Tocá las palabras <span style="border-bottom:2px dotted #f3b766;color:#f3b766">subrayadas</span> para ver su definición</span>
+    <span class="chip">📜 Mirá los diagramas con calma</span>
+    <span class="chip">★ Probá el quiz</span>
+    <span class="chip">📓 Hacé la actividad en tu carpeta</span>
+  </div>
+
+  <div class="pad">
+
+    <!-- ========= S1 ========= -->
+    <h2 class="section" id="s1"><span class="num">1</span> Introducción: el agua y el aire, vitales</h2>
+    <div class="first-section">
+    <p>El planeta tiene varias características que lo hacen <strong>habitable</strong>. Dos de las más importantes son: <strong>el agua</strong> (sobre todo agua dulce) y <strong>el aire</strong> que respiramos. Ningún ser vivo —ni vos, ni una planta, ni un pez— puede vivir mucho tiempo sin ellos.</p>
+    </div>
+
+    <p>En esta lectura vamos a unir cuatro temas relacionados:</p>
+    <ul class="bullets">
+      <li><strong>El agua</strong> y cómo la usa la sociedad.</li>
+      <li><strong>La atmósfera</strong> y qué la compone.</li>
+      <li><strong>Los climas</strong> y sus variedades en el mundo y en la Argentina.</li>
+      <li><strong>El cambio climático global</strong>, uno de los grandes desafíos del siglo XXI.</li>
+    </ul>
+
+    <div class="keyword-strip">
+      <span>Recursos hídricos</span><span>Atmósfera</span><span>Elementos del clima</span><span>Modificadores</span><span>Tipos de clima</span><span>Cambio climático</span>
+    </div>
+
+    <hr class="fancy">
+
+    <!-- ========= S2 ========= -->
+    <h2 class="section" id="s2"><span class="num">2</span> Los recursos hídricos y la sociedad</h2>
+
+    <figure class="media float-r">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Embalse%20Potrerillos%20y%20dique.JPG" alt="Embalse y dique en Potrerillos, Mendoza" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this,'Embalse y dique de Potrerillos, Mendoza')">
+      <figcaption><b>Embalse de Potrerillos</b> (Mendoza). Las represas almacenan agua para riego, consumo humano y para generar electricidad.</figcaption>
+    </figure>
+
+    <p>Cuando hablamos de <span class="term" data-term="Recursos hídricos" data-def="Todas las aguas del planeta —ríos, lagos, glaciares, aguas subterráneas, océanos— que las sociedades aprovechan para distintos usos: beber, regar, producir, transportar, generar energía.">recursos hídricos</span> nos referimos al <strong>agua que las sociedades usamos</strong>: para tomar, cocinar, lavar, regar campos, producir energía, fabricar cosas, transportar mercaderías.</p>
+
+    <h3 class="sub">¿Para qué usamos el agua?</h3>
+    <ul class="bullets">
+      <li><strong>Consumo humano:</strong> beber, cocinar, higiene. El que más imaginamos, pero es el menor en cantidad.</li>
+      <li><strong>Agricultura:</strong> el mayor uso del mundo. Riego de cultivos.</li>
+      <li><strong>Industria:</strong> casi todas las fábricas necesitan agua para producir.</li>
+      <li><strong>Generación de energía:</strong> las <span class="term" data-term="Represa hidroeléctrica" data-def="Obra construida en un río que retiene el agua en un embalse. Cuando el agua cae, mueve turbinas que generan electricidad.">represas hidroeléctricas</span> aprovechan la caída del agua para generar electricidad.</li>
+      <li><strong>Transporte y turismo:</strong> ríos navegables, lagos, costas.</li>
+    </ul>
+
+    <h3 class="sub">Problemas del agua</h3>
+    <p>Ya vimos en otra unidad que solo cerca del <strong>3%</strong> del agua del planeta es dulce, y la mayoría está congelada en los glaciares. Es decir: <strong>el agua dulce disponible es muy poca</strong>. Y a esa poca, le sumamos algunos problemas:</p>
+    <ul class="bullets">
+      <li><strong>Contaminación</strong> (industrias que tiran químicos en los ríos, basura, cloacas sin tratamiento).</li>
+      <li><strong>Desperdicio</strong> en algunas regiones, mientras en otras falta.</li>
+      <li><strong>Conflictos por el uso</strong> entre, por ejemplo, una ciudad que necesita agua potable y una empresa minera que la usa en grandes cantidades.</li>
+    </ul>
+
+    <div class="infobox">
+      <span class="ib-icon">💧</span>
+      <h4>Cuadro 1 · El agua no se reparte parejo</h4>
+      <p>En el mundo (y también dentro de cada país) hay <strong>regiones con mucha agua y regiones con muy poca</strong>. En Argentina, por ejemplo, el Litoral tiene los grandes ríos Paraná y Uruguay; en cambio, la Puna y zonas del Chaco sufren <strong>escasez</strong> de agua.</p>
+      <p style="margin-bottom:0">Cuando una región rica en agua la usa sin cuidado o la contamina, el problema no es solo "local": afecta a todos los que viven aguas abajo. Por eso el agua es siempre, también, un <strong>problema político</strong>.</p>
+    </div>
+
+    <hr class="fancy">
+
+    <!-- ========= S3 ========= -->
+    <h2 class="section" id="s3"><span class="num">3</span> La atmósfera: el aire que envuelve a la Tierra</h2>
+
+    <p>La <span class="term" data-term="Atmósfera" data-def="Capa de aire que envuelve a la Tierra. Está formada por una mezcla de gases (sobre todo nitrógeno y oxígeno) y vapor de agua.">atmósfera</span> es la <strong>capa de aire que envuelve a la Tierra</strong>. Sin atmósfera no podríamos respirar, la temperatura sería extremísima (helada de noche, ardiente de día) y los rayos peligrosos del Sol llegarían directos al suelo.</p>
+
+    <h3 class="sub">¿De qué está hecha la atmósfera?</h3>
+    <p>La atmósfera es una mezcla de gases:</p>
+    <ul class="bullets">
+      <li><strong>Nitrógeno</strong> (alrededor del 78%).</li>
+      <li><strong>Oxígeno</strong> (alrededor del 21%) — el que respiramos.</li>
+      <li><strong>Otros gases</strong> en pequeñas cantidades: dióxido de carbono (CO₂), argón, vapor de agua, ozono, etc.</li>
+    </ul>
+    <p>Aunque algunos están en muy poca cantidad (como el CO₂), tienen un papel <strong>enorme</strong> en el clima. Después vamos a ver por qué.</p>
+
+    <h3 class="sub">Las capas de la atmósfera</h3>
+    <p>La atmósfera no es igual a todas las alturas: tiene <strong>capas</strong>, una arriba de la otra.</p>
+
+    <div class="mapblock">
+      <div class="maptitle"><span>🌫️ Las capas de la atmósfera (esquema)</span><span>De abajo hacia arriba</span></div>
+      <svg viewBox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg" font-family="Cabin,sans-serif">
+        <defs>
+          <linearGradient id="atmGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#08203a"/>
+            <stop offset="30%" stop-color="#1f4565"/>
+            <stop offset="60%" stop-color="#5fa8c9"/>
+            <stop offset="85%" stop-color="#a8d0e0"/>
+            <stop offset="100%" stop-color="#7da95a"/>
+          </linearGradient>
+        </defs>
+        <rect width="1000" height="400" fill="url(#atmGrad)"/>
+        <!-- líneas que separan capas -->
+        <line x1="0" y1="340" x2="1000" y2="340" stroke="#fff" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/>
+        <line x1="0" y1="260" x2="1000" y2="260" stroke="#fff" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/>
+        <line x1="0" y1="180" x2="1000" y2="180" stroke="#fff" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/>
+        <line x1="0" y1="100" x2="1000" y2="100" stroke="#fff" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/>
+        <line x1="0" y1="40" x2="1000" y2="40" stroke="#fff" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/>
+        <!-- etiquetas -->
+        <g font-family="Cabin,sans-serif" fill="#fff">
+          <text x="30" y="20" font-size="13" font-weight="700">EXOSFERA</text>
+          <text x="30" y="34" font-size="11" opacity=".85">la última capa, se funde con el espacio</text>
+          <text x="30" y="68" font-size="13" font-weight="700">TERMOSFERA</text>
+          <text x="30" y="82" font-size="11" opacity=".85">muy caliente · auroras boreales · órbitas de satélites</text>
+          <text x="30" y="148" font-size="13" font-weight="700">MESOSFERA</text>
+          <text x="30" y="162" font-size="11" opacity=".85">se queman los meteoritos al entrar</text>
+          <text x="30" y="228" font-size="13" font-weight="700">ESTRATOSFERA</text>
+          <text x="30" y="242" font-size="11" opacity=".85">contiene la capa de ozono (nos protege del Sol)</text>
+          <text x="30" y="308" font-size="13" font-weight="700" fill="#1d4565">TROPOSFERA</text>
+          <text x="30" y="322" font-size="11" fill="#0e2a3e">acá ocurre el clima · nubes, lluvia, viento · acá vivimos</text>
+        </g>
+        <!-- decoración: nube, montaña, avión -->
+        <g>
+          <path d="M150 310 Q170 300 190 308 Q210 295 230 310 L230 320 L150 320 Z" fill="#fff" opacity=".8"/>
+          <text x="190" y="318" text-anchor="middle" font-size="9" fill="#1d4565" font-weight="700">nube</text>
+        </g>
+        <g>
+          <polygon points="700,340 740,300 780,340" fill="#3a2c14"/>
+          <polygon points="730,310 740,300 750,310 745,318 735,318" fill="#fff"/>
+          <text x="740" y="356" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">monte alto</text>
+        </g>
+        <g>
+          <ellipse cx="600" cy="200" rx="22" ry="5" fill="#fff"/>
+          <text x="600" y="218" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">avión comercial</text>
+        </g>
+        <text x="985" y="395" text-anchor="end" font-size="10" fill="#fff" font-style="italic" opacity=".8">No a escala. Distancias muy exageradas.</text>
+      </svg>
+    </div>
+
+    <h3 class="sub">Elementos y modificadores del clima</h3>
+    <p>Cuando hablamos del <span class="term" data-term="Clima" data-def="Conjunto de condiciones del aire (temperatura, lluvia, vientos, humedad) que se repiten año tras año en una región. NO es lo mismo que el 'tiempo', que cambia de un día para otro.">clima</span> de una región, miramos <strong>cuatro elementos</strong> principales que se pueden medir:</p>
+    <ul class="bullets">
+      <li><strong>Temperatura</strong> — qué tan frío o caliente está el aire (se mide en grados).</li>
+      <li><strong>Precipitaciones</strong> — la lluvia, la nieve, el granizo que caen.</li>
+      <li><strong>Vientos</strong> — el movimiento del aire (dirección, velocidad).</li>
+      <li><strong>Humedad</strong> — cuánto vapor de agua hay en el aire.</li>
+    </ul>
+
+    <p>Pero estos elementos no son iguales en todo el planeta. Cambian según unos factores que se llaman <span class="term" data-term="Modificadores del clima" data-def="Factores que influyen y modifican el clima de una región: la latitud (cercanía al ecuador o a los polos), la altitud (altura sobre el nivel del mar), la cercanía al mar y los vientos dominantes.">modificadores del clima</span>:</p>
+    <ul class="bullets">
+      <li><strong>Latitud</strong> — qué tan cerca está la región del ecuador (calor) o de los polos (frío).</li>
+      <li><strong>Altitud</strong> — qué tan alto está sobre el nivel del mar. En la montaña hace más frío que abajo.</li>
+      <li><strong>Cercanía al mar</strong> — el mar suaviza el clima (no hace tanto frío en invierno ni tanto calor en verano).</li>
+      <li><strong>Vientos</strong> — los vientos dominantes pueden traer lluvia o, al contrario, secar la región.</li>
+    </ul>
+
+    <div class="dato">
+      <span class="tag">¿SABÍAS QUE…?</span>
+      "<b>Tiempo</b>" no es lo mismo que "<b>clima</b>". El <b>tiempo</b> es lo que pasa hoy o esta semana (puede llover hoy y mañana estar soleado). El <b>clima</b> es lo que pasa <em>todos los años</em>, lo que se repite (por ejemplo: "Buenos Aires tiene clima templado y húmedo").
+    </div>
+
+    <hr class="fancy">
+
+    <!-- ========= S4 ========= -->
+    <h2 class="section" id="s4"><span class="num">4</span> Los climas del mundo</h2>
+
+    <p>Como los modificadores funcionan de manera distinta en cada parte del planeta, hay <strong>distintos tipos de climas</strong>. Los más comunes se agrupan en <strong>cuatro grandes grupos</strong>:</p>
+
+    <div class="tablewrap">
+      <table class="comp">
+        <caption>Cuadro · Tipos de clima en el mundo</caption>
+        <thead><tr><th>Tipo</th><th>Cómo es</th><th>Dónde se da</th><th>Ejemplo</th></tr></thead>
+        <tbody>
+          <tr><th>🌴 Cálidos</th><td><b>Mucho calor</b> todo el año. Mucha humedad en algunas zonas.</td><td>Cerca del <b>ecuador</b></td><td>Selva amazónica, África central</td></tr>
+          <tr><th>🌳 Templados</th><td>Temperaturas <b>medias</b>. Cuatro estaciones marcadas.</td><td>Latitudes medias del planeta</td><td>Pampa argentina, Europa</td></tr>
+          <tr><th>❄️ Fríos</th><td><b>Mucho frío</b> casi todo el año. Inviernos largos y duros.</td><td>Cerca de los <b>polos</b> o en montañas muy altas</td><td>Patagonia austral, Antártida</td></tr>
+          <tr><th>🏜️ Áridos</th><td>Casi no <b>llueve</b>. Pueden ser cálidos o fríos.</td><td>Zonas alejadas del mar o de vientos húmedos</td><td>Puna argentina, desierto del Sahara</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">Los climas de la Argentina</h3>
+    <p>La Argentina, por su gran extensión de norte a sur, tiene <strong>casi todos los tipos de clima</strong>:</p>
+    <ul class="bullets">
+      <li><strong>Cálido</strong> en el norte (Misiones, Formosa, Chaco).</li>
+      <li><strong>Templado</strong> en el centro (Pampa, Cuyo, parte del Litoral).</li>
+      <li><strong>Frío</strong> en el sur (Patagonia) y en las altas montañas de los Andes.</li>
+      <li><strong>Árido</strong> en la Puna, en Cuyo (lado este de los Andes) y partes del Chaco occidental.</li>
+    </ul>
+
+    <div class="pensar">
+      <span class="lbl">Para pensar</span>
+      <p>¿Qué <em>tipo de clima</em> tiene la zona donde vivís? ¿Cómo lo describirías a alguien que viene de visita? ¿Hace frío en invierno? ¿Llueve mucho? ¿Hay viento típico?</p>
+    </div>
+
+    <hr class="fancy">
+
+    <!-- ========= S5 ========= -->
+    <h2 class="section" id="s5"><span class="num">5</span> El cambio climático global</h2>
+
+    <figure class="media float-l">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Perito%20Moreno%20Glacier%20Patagonia%20Argentina%20Luca%20Galuzzi%202005.JPG" alt="Glaciar Perito Moreno" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this,'Glaciar Perito Moreno, Patagonia Argentina')">
+      <figcaption><b>Glaciar Perito Moreno</b> (Patagonia). Muchos glaciares del mundo se están reduciendo a un ritmo nunca visto antes. Es una de las señales más claras del cambio climático.</figcaption>
+    </figure>
+
+    <p>Desde mediados del siglo XIX —cuando comenzaron a multiplicarse las fábricas, los autos y la quema de combustibles— el ser humano empezó a liberar a la atmósfera muchísimo más <span class="term" data-term="Dióxido de carbono (CO₂)" data-def="Gas que se libera al quemar combustibles fósiles (carbón, petróleo, gas) y al deforestar. Naturalmente existe en pequeña cantidad. En exceso, contribuye al calentamiento global.">dióxido de carbono (CO₂)</span> y otros gases. Estos gases tienen un nombre técnico: <span class="term" data-term="Gases de efecto invernadero" data-def="Gases que atrapan el calor del Sol en la atmósfera, como las paredes de un invernadero. Algo de ellos es bueno (mantiene la temperatura del planeta). Demasiados, calientan el planeta más de lo normal.">gases de efecto invernadero</span>.</p>
+
+    <p>Estos gases funcionan como las paredes de vidrio de un invernadero: <strong>dejan entrar el calor del Sol pero impiden que escape de vuelta al espacio</strong>. Una pequeña cantidad es buena (mantiene la temperatura del planeta agradable). Pero en exceso, <strong>el planeta se calienta más de lo normal</strong>.</p>
+
+    <h3 class="sub">¿Qué consecuencias tiene?</h3>
+    <ul class="bullets">
+      <li><strong>Glaciares y hielos polares se derriten.</strong> El Perito Moreno y otros glaciares del mundo están perdiendo masa.</li>
+      <li><strong>El nivel del mar sube</strong>, amenazando a islas y ciudades costeras.</li>
+      <li>Aumentan los <strong>fenómenos extremos</strong>: olas de calor, sequías muy largas, inundaciones más fuertes, incendios forestales.</li>
+      <li>Algunas <strong>plantas y animales</strong> no pueden adaptarse y se ven amenazados.</li>
+    </ul>
+
+    <div class="dato warn">
+      <span class="tag">DATO IMPACTANTE</span>
+      Desde fines del siglo XIX, la temperatura promedio del planeta subió <b>más de 1 °C</b>. Parece poco, pero a escala global es enorme: alcanza para alterar lluvias, vientos, glaciares y ecosistemas en todo el mundo.
+    </div>
+
+    <h3 class="sub">¿Qué se puede hacer?</h3>
+    <ul class="bullets">
+      <li><strong>Usar menos combustibles fósiles</strong> (carbón, petróleo, gas) y más energías renovables (solar, eólica, hidroeléctrica).</li>
+      <li><strong>Cuidar los bosques</strong> (los árboles absorben CO₂).</li>
+      <li><strong>Usar menos el auto</strong>, más el transporte público y la bicicleta.</li>
+      <li><strong>Reducir, reutilizar, reciclar.</strong></li>
+      <li><strong>Acuerdos internacionales</strong>: como el de París (2015), donde casi todos los países se comprometieron a reducir sus emisiones.</li>
+    </ul>
+
+    <div class="infobox">
+      <span class="ib-icon">🌡️</span>
+      <h4>Cuadro 2 · "Calentamiento global" y "cambio climático" no son lo mismo</h4>
+      <p>Son palabras parecidas pero significan cosas distintas:</p>
+      <ul class="bullets">
+        <li>El <strong>calentamiento global</strong> es el <em>aumento de la temperatura</em> promedio del planeta.</li>
+        <li>El <strong>cambio climático</strong> es <em>todo lo que cambia en el clima</em> como consecuencia: lluvias, vientos, glaciares, niveles del mar, etc.</li>
+      </ul>
+      <p style="margin-bottom:0">El calentamiento es <strong>la causa</strong>; el cambio climático es <strong>el conjunto de efectos</strong>. Por eso a veces se usan como sinónimos, pero no son exactamente lo mismo.</p>
+    </div>
+
+    <div class="pensar">
+      <span class="lbl">Para pensar</span>
+      <p>El cambio climático no es solo un tema "lejano" de los polos o del Amazonas. <strong>Te toca a vos también</strong>. ¿Te parece que en tu barrio o ciudad hay señales de cambios en el clima (más calor, lluvias más fuertes, sequías…)?</p>
+    </div>
+
+    <hr class="fancy">
+
+    <!-- ========= S6 ========= -->
+    <h2 class="section" id="s6"><span class="num">6</span> Cierre</h2>
+
+    <p>Para repasar lo más importante:</p>
+    <ul class="bullets">
+      <li>El <strong>agua dulce</strong> es escasa y muy valiosa. La sociedad la usa para muchas cosas y a la vez la contamina y desperdicia.</li>
+      <li>La <strong>atmósfera</strong> es la capa de aire que envuelve a la Tierra. Tiene capas (la más importante para nosotros es la <strong>troposfera</strong>).</li>
+      <li>Los <strong>elementos del clima</strong> son temperatura, precipitaciones, vientos y humedad. Sus <strong>modificadores</strong> principales son latitud, altitud, cercanía al mar y vientos.</li>
+      <li>Hay <strong>cuatro grandes tipos de clima</strong>: cálidos, templados, fríos y áridos. La Argentina, por su tamaño, tiene casi todos.</li>
+      <li>El <strong>cambio climático global</strong> es uno de los grandes problemas del siglo XXI. Tiene causas humanas (gases de efecto invernadero) y exige decisiones también humanas.</li>
+    </ul>
+
+    <div class="bridgebox">
+      <h4>→ Para llevarte de la unidad</h4>
+      <p>El agua y el aire son <strong>recursos comunes</strong>: no son "de nadie" en particular, pero los necesitamos <strong>todos</strong>. Por eso cuidarlos no es solo una cuestión personal: es una <strong>decisión colectiva</strong>. La Geografía te ayuda a entender por qué.</p>
+    </div>
+
+    <!-- ========= ACTIVIDAD ========= -->
+    <div class="actividad" id="actividad">
+      <h3>Actividad para la carpeta</h3>
+      <p class="actsub">Esta actividad se hace en la <b>carpeta</b>. Son consignas <b>cortas y claras</b>: se resuelven con la información del artículo. La actividad <b>5</b> tiene clave de autocorrección oculta.</p>
+      <ol class="acts">
+        <li><b>Usos del agua.</b> En tu carpeta, hacé una lista de <strong>5 usos distintos</strong> que la sociedad le da al agua (mirá la sección 2). Al lado de cada uno, escribí un <strong>ejemplo</strong> concreto (por ejemplo: <em>"Industria → fabricar gaseosas"</em>).</li>
+        <li><b>Las capas de la atmósfera.</b> Copiá las <strong>5 capas</strong> de la atmósfera, de abajo hacia arriba, y al lado de cada una escribí una característica (1 renglón). Usá el diagrama de la sección 3.</li>
+        <li><b>Cuadro de los climas.</b> Copiá en tu carpeta el cuadro de los 4 tipos de clima y completalo (lo tenés en la sección 4):
+          <table class="mini-table">
+            <thead><tr><th>Tipo</th><th>Cómo es</th><th>Dónde se da</th><th>Ejemplo</th></tr></thead>
+            <tbody>
+              <tr><td>Cálido</td><td></td><td></td><td></td></tr>
+              <tr><td>Templado</td><td></td><td></td><td></td></tr>
+              <tr><td>Frío</td><td></td><td></td><td></td></tr>
+              <tr><td>Árido</td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </li>
+        <li><b>Cambio climático: causas y consecuencias.</b> Hacé en tu carpeta una <strong>lista de 3 causas</strong> del cambio climático y una <strong>lista de 3 consecuencias</strong>. Después, escribí <strong>una cosa</strong> que vos o tu familia podrían hacer para ayudar a reducir el problema.</li>
+        <li><b>Verdadero o falso.</b> Copiá las oraciones en tu carpeta. Para cada una poné <strong>V</strong> o <strong>F</strong>. <em>(La clave está oculta más abajo: usala solo después de responder.)</em>
+          <ol style="margin:8px 0 4px 22px;padding:0;">
+            <li>"Tiempo" y "clima" son palabras que significan exactamente lo mismo.</li>
+            <li>La capa de la atmósfera donde vivimos es la troposfera.</li>
+            <li>El mayor uso del agua dulce en el mundo es el consumo humano para beber.</li>
+            <li>La cercanía al mar es uno de los modificadores del clima.</li>
+            <li>El cambio climático es producido, en gran parte, por los gases de efecto invernadero.</li>
+            <li>Argentina tiene un único tipo de clima en todo su territorio.</li>
+          </ol>
+          <details class="reveal" style="margin-top:12px">
+            <summary>Clave de respuestas (tocá para abrir SOLO después de responder)</summary>
+            <div class="revbody">
+              <b>Respuestas correctas:</b>
+              <ol>
+                <li><b>F</b> — El <i>tiempo</i> es lo que pasa hoy o esta semana. El <i>clima</i> es lo que se repite año tras año.</li>
+                <li><b>V</b> — La troposfera es la capa más baja. Acá ocurre el clima (nubes, lluvia, viento).</li>
+                <li><b>F</b> — El mayor uso de agua en el mundo es la <b>agricultura</b> (riego de cultivos), no el consumo humano directo.</li>
+                <li><b>V</b> — La cercanía al mar suaviza el clima. Junto con la latitud, la altitud y los vientos, modifica cómo es el clima de una región.</li>
+                <li><b>V</b> — El exceso de CO₂ y otros gases de efecto invernadero atrapa calor y calienta el planeta.</li>
+                <li><b>F</b> — Por su gran extensión, Argentina tiene <b>casi todos</b> los tipos de clima: cálido en el norte, templado en el centro, frío en el sur y árido en zonas como la Puna.</li>
+              </ol>
+            </div>
+          </details>
+        </li>
+      </ol>
+    </div>
+
+    <!-- ========= QUIZ ========= -->
+    <div class="quiz" id="quiz">
+      <h3>★ Quiz rápido: ¿cuánto te quedó?</h3>
+      <p class="qsub">5 preguntas con corrección al instante.</p>
+
+      <div class="qitem" data-correct="1">
+        <div class="qtext">1. ¿Cuál de estos NO es un uso típico del agua que hace la sociedad?</div>
+        <div class="qopts">
+          <button>Riego de cultivos.</button>
+          <button>Producción de oxígeno por las personas.</button>
+          <button>Generación de electricidad en represas.</button>
+        </div>
+        <div class="qfeedback">Correcto. Las personas no "producen" oxígeno; lo respiran. El oxígeno lo producen sobre todo las plantas y las algas. Los otros sí son usos típicos del agua.</div>
+      </div>
+
+      <div class="qitem" data-correct="2">
+        <div class="qtext">2. ¿En qué capa de la atmósfera ocurre el clima (nubes, lluvia, viento)?</div>
+        <div class="qopts">
+          <button>Estratosfera.</button>
+          <button>Mesosfera.</button>
+          <button>Troposfera.</button>
+        </div>
+        <div class="qfeedback">Correcto. La troposfera es la capa más baja, donde vivimos y donde se da el clima.</div>
+      </div>
+
+      <div class="qitem" data-correct="0">
+        <div class="qtext">3. ¿Cuál de estos es un <em>elemento</em> del clima?</div>
+        <div class="qopts">
+          <button>La temperatura.</button>
+          <button>La latitud.</button>
+          <button>La altitud.</button>
+        </div>
+        <div class="qfeedback">Correcto. La temperatura es uno de los elementos del clima (junto con precipitaciones, vientos y humedad). La latitud y la altitud son <em>modificadores</em>: influyen en cómo serán esos elementos.</div>
+      </div>
+
+      <div class="qitem" data-correct="1">
+        <div class="qtext">4. ¿Cuál de estos tipos de clima predomina en la región pampeana de Argentina?</div>
+        <div class="qopts">
+          <button>Clima cálido tropical.</button>
+          <button>Clima templado.</button>
+          <button>Clima frío de alta montaña.</button>
+        </div>
+        <div class="qfeedback">Correcto. La Pampa tiene clima templado: temperaturas medias y cuatro estaciones marcadas. El cálido se da en el norte y el frío en la Patagonia y los Andes.</div>
+      </div>
+
+      <div class="qitem" data-correct="2">
+        <div class="qtext">5. ¿Por qué decimos que los gases de efecto invernadero calientan el planeta?</div>
+        <div class="qopts">
+          <button>Porque enfrían el aire de noche.</button>
+          <button>Porque hacen que llueva más en todos lados.</button>
+          <button>Porque atrapan parte del calor del Sol y no lo dejan escapar al espacio.</button>
+        </div>
+        <div class="qfeedback">Correcto. Funcionan como las paredes de un invernadero: el calor entra pero no puede salir. En exceso, calientan más al planeta.</div>
+      </div>
+
+      <div id="qscore">Respondidas: 0 / 5</div>
+    </div>
+
+  </div><!-- /pad -->
+
+  <footer class="colophon">
+    <b>Agua, atmósfera y clima · Cambio climático</b> · Material educativo para 1.º año de secundaria.<br>
+    Colegio N.º 9 &ldquo;Urquiza&rdquo; · Materia: Geografía · Profesor: Nazareno Cruz Sosa.<br>
+    Artículo de elaboración propia con fines pedagógicos. Imágenes libres / de dominio público a través de Wikimedia Commons: Embalse de Potrerillos (Mendoza); Glaciar Perito Moreno (Patagonia). El diagrama de las capas de la atmósfera es una ilustración esquemática original.<br>
+    <span style="color:#7a93a0">Nota pedagógica: las cifras (porcentaje de gases en la atmósfera, aumento de temperatura, etc.) se presentan de forma simplificada para el nivel de 1.º año.</span>
+  </footer>
+
+</div><!-- /sheet -->
+
+<div id="glosspop"></div>
+
+<script>
+var pb=document.getElementById('progress-bar');
+window.addEventListener('scroll',function(){
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  pb.style.width=(h>0?(window.scrollY/h)*100:0)+'%';
+});
+function imgFail(img,label){
+  var d=document.createElement('div');
+  d.className='imgfallback';
+  d.innerHTML='<div class="fi">&#128444;</div><div><b>'+label+'</b><br><span style="font-size:12px">(imagen libre / de dominio público &mdash; se ve con conexión a internet)</span></div>';
+  if(img.parentNode){img.parentNode.replaceChild(d,img);}
+}
+var pop=document.getElementById('glosspop');
+document.querySelectorAll('.term').forEach(function(t){
+  t.addEventListener('click',function(e){
+    e.stopPropagation();
+    pop.innerHTML='<span class="close">&#10005;</span><b>'+t.dataset.term+'</b>'+t.dataset.def;
+    pop.style.display='block';
+    var r=t.getBoundingClientRect();
+    var pw=Math.min(300,window.innerWidth-24);
+    var left=Math.max(12,Math.min(r.left,window.innerWidth-pw-12));
+    var top=r.bottom+8;
+    if(top+170>window.innerHeight){top=Math.max(12,r.top-180);}
+    pop.style.left=left+'px';pop.style.top=top+'px';
+    pop.querySelector('.close').addEventListener('click',function(){pop.style.display='none';});
+  });
+});
+document.addEventListener('click',function(){pop.style.display='none';});
+pop.addEventListener('click',function(e){e.stopPropagation();});
+window.addEventListener('scroll',function(){pop.style.display='none';});
+(function(){
+  var answered={};
+  document.querySelectorAll('.qitem').forEach(function(item,idx){
+    var correct=parseInt(item.dataset.correct,10);
+    var btns=item.querySelectorAll('.qopts button');
+    var fb=item.querySelector('.qfeedback');
+    btns.forEach(function(btn,i){
+      btn.addEventListener('click',function(){
+        if(answered['q'+idx]){return;}
+        answered['q'+idx]=true;
+        if(i===correct){btn.classList.add('correct');}
+        else{btn.classList.add('wrong');btns[correct].classList.add('correct');}
+        fb.classList.add('show');
+        var n=Object.keys(answered).length;
+        document.getElementById('qscore').textContent='Respondidas: '+n+' / 5'+(n===5?'  ·  ¡Repasá las explicaciones y listo!':'');
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
